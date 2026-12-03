@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2e7d32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SYT Goal Tracker">
+  <title>SYT Goal Tracker — ₹5K to ₹1L Nifty Discipline</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-2: #edf3ee;
+      --fg: #132217;
+      --muted: #5a6d5f;
+      --border: #d5e2d8;
+      --brand: #2e7d32;
+      --brand-dark: #1f5e23;
+      --brand-soft: #e6f4ea;
+      --on-brand: #ffffff;
+      --up: #137333;
+      --up-bg: #e6f4ea;
+      --dn: #c5221f;
+      --dn-bg: #fce8e6;
+      --warn: #9a5b00;
+      --warn-bg: #fef7e0;
+      --shadow: 0 2px 10px rgba(19, 34, 23, 0.05);
+      --radius: 14px;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1511;
+      --surface: #17211a;
+      --surface-2: #1f2d23;
+      --fg: #edf3ee;
+      --muted: #93a799;
+      --border: #2b3d30;
+      --brand: #43a047;
+      --brand-dark: #2e7d32;
+      --brand-soft: #1b3421;
+      --on-brand: #07190a;
+      --up: #52d681;
+      --up-bg: #173321;
+      --dn: #ff7b72;
+      --dn-bg: #3b1c1c;
+      --warn: #ffd166;
+      --warn-bg: #362a10;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(92px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+    }
+    main {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px 4px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: var(--shadow);
+      object-fit: cover;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .icon-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-size: 15px;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #ffffff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero .muted-hero { color: rgba(255, 255, 255, 0.8); font-size: 12px; font-weight: 500; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .hero-cap {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .lot-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .rungs {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      align-items: end;
+      height: 38px;
+      margin: 12px 0 6px;
+    }
+    .rungs i {
+      display: block;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: background 0.25s;
+    }
+    .rungs i.on { background: #ffffff; }
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Typography & helpers */
+    h2 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mut { color: var(--muted); font-size: 12px; }
+    .up { color: var(--up); }
+    .dn { color: var(--dn); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    /* Form Controls */
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 9px 0 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--fg);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 9px 10px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-row input { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); }
+
+    /* Preview & Alert boxes */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .preview-strip span { display: block; font-size: 11px; color: var(--muted); }
+    .preview-strip b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .alert.warn { background: var(--warn-bg); color: var(--warn); }
+    .alert.danger { background: var(--dn-bg); color: var(--dn); }
+    .alert.ok { background: var(--up-bg); color: var(--up); }
+    .alert div + div { margin-top: 4px; }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn.pri {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--on-brand);
+    }
+    .btn.pri:active { background: var(--brand-dark); }
+    .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn.full { width: 100%; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow);
+    }
+    .kpi span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi b { display: block; font-size: 18px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge.win, .badge.valid, .badge.disc { background: var(--up-bg); color: var(--up); }
+    .badge.loss, .badge.break { background: var(--dn-bg); color: var(--dn); }
+    .badge.skip { background: var(--warn-bg); color: var(--warn); }
+    .badge.neutral { background: var(--surface-2); color: var(--muted); }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--on-brand);
+    }
+
+    /* History Items */
+    .entry-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .entry-item:first-child { border-top: 0; padding-top: 2px; }
+    .entry-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0;
+    }
+    .entry-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr.cur td {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    /* Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .chk-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--brand); flex-shrink: 0; }
+    .chk-item.done { opacity: 0.65; text-decoration: line-through; }
+
+    /* SVG Chart */
+    .chart-box svg { width: 100%; height: 150px; display: block; }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+      z-index: 20;
+    }
+    nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    nav button svg { width: 20px; height: 20px; }
+    nav button.active { color: var(--brand); }
+
+    /* Settings Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <!-- Top Brand Header -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAOmklEQVR42r2ba5Ac1XWAv3u7e3Zn9iUhCUEEWKyMIOCYZ4QgxNjCGGxSEOyySZGKXIEylBOISQgQY2GoAkM5tuQqywkmrjgPcIoi5cSOI2RZYIVYODYPISGwVEJr9LKEtJIWrbSPme57T35090x3z/TszKzEqLQ1M93Tfb97zj33vFqJiJB5WRG0UgAYa9i0bzOv7NnAtkNDDI8fYKIyjhGLUhoRCwKIQhRga5cTJDxGdAqCij8nbpt+rwAL6PSYrAVAR6fazLWUUpTcIif3nszZc89i8fzf5eIzLkRrJ2KyaKWzqKjsBMQnWrE8P7SO1dvWsmNkB74N0Eqh0dGFNGBREg5aVEwp9QNsAp/8nAcvIohILnw82dZaAhsQmABPeyyYPcj1v3Md1553dZUpOwmpCYhP2Dmyi2//8jts2r8Zz/HocosggrUmEmg4UAWIjeFjaQsWWoJvRfItwWcmVKEQhMnKJGW/zEWnX8hfLbmTM+fMx1iLo3X9BMTwL+95lRUvfotj/lF6vBIi4TIQsdFPdBP49AAbfW40AdOBz50IAaVAozlWHqev0MMXr72HyxcsxojFiTRBiYjU4Dfw6At/i9YKT3sYa6NBZOBTat8a/AlR+xxtCk1PfL7C0Zqy72Ot8MgNX+aywUVVgev4za6RPaxYvxKtFa7Kh48H3Qxe3gP4Rterh9eAEBiL53horXhk1WPsOLgjYRNQBDbg8V/+A8eCUTztYaMB1OBVFZ4W1F4ynxvD0zZ84+s0g7fRJIORcBJGK2MsX/stAhOEYlVK8cLbP2Pj/tfp9XojydsMfHRRm9jqpDFsVlqN12qsJ7pu+20m+eT/LLxqAh/f1FhDX1cvL+98lbVb1oVLIDABz25bg+c0kryuwkuDfd5m9vl4wApVtcbxe6rfx3919bhChXu5gCPRZ0CLSl0rT+2VJCerHj45YcYYCq7Lf274Ib7xcTfvf5NfH95Bt9udsfaR2mcNHvlqr1GgIDBBeFMV/URCkxy+txDvxRLexlqBSPK2gT2J7+tqB5SqOkXxCTZh8JrBiwiC0O0VeWt4iI27Xsd9ec8GAhtQcLx6g5fj4TWy9hqFb3yMMQx09+NoB9AJR6X2J+JGixBEgE7kScWmRcWDBhRCYAJGJo6gtcZzvPC6GWsf/j4fPuknVEyF9dt/gbvt0Ha0Uhhr6vf5BpKXJvBze07mc5f+KQtmL8B1Qm9RNTKE0XCz75HG5wIENuCtA0M8/r9P8M7Rdyg4BUy0JbcDH3/nKo8t72zFHR47gEZHd2qwz+f49klNUAoCY7j9sltZdMYlmEQscbxeIsKcwVlopbn/h8sQp7U132jbtAKOozkwuh93ojKGVhppY80n3VuFwjcBM4sDLJg9iBGLsQZ7AibA0Q7vn3smM0szOTp5DFe7SJvwse+hlGK8PIFrRFJODi04OSnfPvqnlEajQgdD2TqrfTxeCsFF42ivbbVPO14hm0HQKYNn24QXabhuT8RLMJk93yJCm/CRkY3shohF11n7duCp36pOCLyYjB7UINqTvK2a3XjHc1vZ6prDx1OqUegTDB/eUVU3R2kZvnasBq9Eo2nRyWkchpLyBE88fHIMCS+0Q3iLoNuJ6vJ2aRF13JdAHnxq8ls1eDnwYHFrah95XS1lcpLw1MLk9wy+lgard3ISelydJRXlqdLwWnRt0VpoKYEZH01aVtAnBD5PujGpWGmimbGPmQ8fu1FNDV6+6jWO56ez0SXhrVg818VzvQaToHLUPrMsoYHaSxUeQE9l8JIxfDqTQwo+9AqnI3mbknyX283B0UMcHD1Iwe2acn3F8OlxNpJ82nHSzRKYuQYvHcIkPMLpq72xhoLbxUvbX+HTy5fymRWf5aW3XsZ1PGwEJCp9r6Tks/t8I7WXxLLWeTm8/OxtPby1TdZqU0MmdWveczwOHz3MQ888ymj5KL8Z2cezr60N45X4HlYSIImFK1l4Vaf2UnMFa9mn9ooWGXixUTzfDjh4jhul3tJOlaNdHv2Pr7Pz0C5KXSV6CyU+dv6ScIzZtZ+Cb7TVEcGr3Cyybi2BqRrm8OJYQLcB72gHrTRvD+/C0Q6u42KjCLLL7ebf1j/Dqo1rmNU3i4Ojh7jlqqVcfvZiyv4kKoow6yWft883hw+Toi0lMBtJPp3AnMoAWLForfEDn3ufXMYnv/ZH3P0v9zM2OUbBKdDldfPG7l/xjVV/x8zeAUbG3uWKhYu5/epbqQSVRHSpiOtwUoXXOWrfHL5mA5qqfZ7kI3gV2o9mJtCKxdEOxgTc+9QyfvTasxS7i/z49ef43LfvZHj0IH4Q8OWnHyawPoE1nFSayYOf/iKudrBiMmmjrIdnWlL7Ri932kULqS0hlQevQvh7nlzGTzY/x8n9cxgvjzOr7yQ273mTO/7xbk6b9Vu8tX+IgZ4B3j32Lg8vXcbps09nsjKO1k5iglU0hsjDS8FnrH0TyVcnoFN4SWaCc6LhpOTvefJLrHn9eeb0z2Z04ihnnDSPPSP76C/1M3Tgbbbs28aMnhkMjx7ksx+6mWvOv5rJykS1vJ11hNLurarb56eCj7/SnUo+mxWC7N4suNpNwc+dMYeDo4e4YuFlPPUX3+XzH72FI2OjeK7HrN6ZHBkf5cL3fZAvXPfn4brPS6tFCREkhicheTWl2tcOCzrt7XVYq5P6GygFE5UJ7n1yWQg/MIcDRw6y5Lwr+frSr9DbXeK2q2/l4ZsewPcr7D28j1KhyEM33U+x0I21JncCqouhDr5e8vnBUriM3OnW51UqQxOrvqHgdPHEuu/y7MY1zJs1j3fe3c+Sc0P4gutVGxk+dekNzDvpVFZv+Al/cPG1nH3qQib9CbTWTeMGLQqraGvNp+HDbdOdytq3VKUVieKutIiUEnwT8JvDe/nYB67ia0sfqcJrpUFBOZhk8VmLWHzWIoAQXjWHB4UBdMfwtTjBzfXtW21OoNYSI1XnAgLrs/TKP66ec8tHltLlFfCNnwLUSlMOJrE2TFU3h08sMSwaty4n0Bq8xM0RuNPtzIjbUWrpKRPVBIVioZs/u+b2qLLjE5igcaMSKiqltR46qzatfSN4CbfBabalIAmfPJ3JMWLwfT+UtNYNjZp0kEoLtzo1LXjbyA+wSQ+vxZ6cWvmatiXbCbxkwtnpwCvJ+gHTaEiybbLINJKoFmnxOs3hqxrQiuTzG5Ki0lgH8HGCoxXDl14Cna/5KnxUWtcyLfhkHka1BW+spdvrptsrYpIND61eowO1lwx8NRiaqiGpYaFSar0BSnTkDrU2eEEoFoq8uXcLIsIH5p3LpD8RNstMUVVWOdF3y5LPOO1up5JP9+QE6YakHHBjLZ7j4joe/7Xxv1n50yewCHd8+DZuvOh6jAmoGD/VyZlnBNuBT9U7MkxuUw8vV+3TzQk2doebwhuKhRJHJo7wzecfZ9XmH1PqKgGax1YvZ9Puzdx19R3MKA0wURlvwS+QKQ3eVPAAbrvWvmErmuRbgbihqVgosWn3Zr665hsMDQ8xUBzAWAGxDJT6Wb15LVv3buO+j/8lF86/gLI/GTrnjZZENfnZOB3eKnxdSqy+FtBKE2ItH5CVSWANnuNR8Lp46hdPc9cz97FnZHcEbxExYZe3sfSX+tl9ZA93PX0f//ri9yi4BQqul+hd6tDgNRFsdQl0ovapzoxED3lV5cVS9IocOHqAFWtWsu6tn9HX3Yuru6vNmMmQ1lqfklvCirDy+SfYtOsN7vnEXZwyMJeJynjKOArphGizfX4qrdaSqHW1235a9QYThQkrYXtM0Suyfvv/8fknv8AL29czozQQOUxSBx+HtHGKfUZpgPXbf85t/3QnL2xdT7FQQikVHa/tBtOFR6JW2aT6ttN+mlUnYwyu9kDB4//zHe7//oMcmhihr9gXNk/Wlavq43khamnt7mNkYoS/+fcHWLn28aiWUMCIqeYEpwMfN3K6Ja/E6ORouvJCG+2nSDVF3l/sZ/fhPTy2ejmv7nyNgVJ/CGTM1OWqzDI01lBwCniOxz+/+D1e3/UGX7r+Pk476ZTw4Q0RnE4lH2lqX1c/zkduXvLQ8NgwjnZT9fF0Bya5kg/V2tDb1UvBLfDYquX8+tAOBkr92Eha9eWq1jI5sW0pdfWw8/BufvqrdZS8Im/s3cqx8hiu0h1JXimFH/gMzpmP+ua6v5fvb/oBPYWe6hrrqP1UKSYrkzjajax30KRiky/5vByeozXloELF9ykWusHaNLykPbxmE6G15ujEMW5efBP6sjMX4WmvasyyDxu02odnJWxCdh0napZWbcFPlcAMjMFRDqUIvpl7O9WWbq3F0x5XnnsF+vzTPsiC2YNM+pNhBN9h+ymisGLCzu9Mzb+TokWjfV5EkEjy0q7BS+QoJioTnHPKQi4+8wK053j84fnXU/bLkdel2oavZZRbrM8fp2QG0h68iKC1puwHfObyT+K5XvjM0EfP+TAXnX4Rx8rjOEp30IFpa8fleMHTVlTXCryjHY5OjLF4wSI+fsE1YcE2DAld7r7qTnq9HsqBj1ZOKu3UVh8exwteOnJv8+E1FRPQ19XLshv/Gs9xI4MYPT01f/b7uP8T92Kt4Bu/+lxda2rPcVZ7mb6Tk4J3qRiDDSxfuelBBueeWXtsLk5JGWu5fPBSHr7+AQqOx9HyGI52GnZ916n9e7XmOzB4ruNybHKMLl1gxZ88xod++/cw1lTTcKlHZ+MnKt8e3sHy51by6q4NeI5Lt1es5v/D6NZO0ZnRXok6L6RNG7z64mveNVX0XNFEZZKyH7Bo8GKW3XgP7z9lEGNNKtfQ9OHp1W+s5Qev/Yjtw0Nhpka5uI5OdWucKMnnxfPNVN2IxZgA3wQUtMfZpyzkU4tv5IZLrkNHk5KtOarGj8/XnrI21vDKjg38fOgltryzlQOjBxgvj2MS7W2N3NuppJRtb4v9h3aSGclIFqUodfVwav9czpt3Lr9/zuVcetYlVWnnPT7//9WMTYTnFJNyAAAAAElFTkSuQmCC" alt="SYT Logo">
+      <div>
+        <div class="brand-title">SYT Goal Tracker</div>
+        <div class="brand-sub">Save Your Trade · Nifty ₹5K → ₹1L</div>
+      </div>
+    </div>
+    <div class="icon-actions">
+      <button type="button" class="icon-btn" id="btnSettings" title="Plan Parameters" aria-label="Settings">⚙️</button>
+      <button type="button" class="icon-btn" id="btnTheme" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero Capital Card -->
+  <section class="card hero" aria-label="Capital Progress">
+    <div class="hero-top">
+      <div>
+        <div class="muted-hero">Current Capital</div>
+        <div class="hero-cap" id="heroCap">₹5,000</div>
+        <div class="muted-hero" id="heroSub">Net P&amp;L ₹0 · 5.0% of ₹1,00,000 goal</div>
+      </div>
+      <div class="lot-pill" id="heroLots">Allowed: 1 Lot</div>
+    </div>
+    <div class="rungs" id="rungs" aria-hidden="true"></div>
+    <div class="hero-foot">
+      <span id="footStart">₹5,000</span>
+      <span id="footNext">Next Tier: ₹6,838</span>
+      <span id="footGoal">₹1,00,000</span>
+    </div>
+  </section>
+
+  <!-- TAB 1: ENTRY -->
+  <section id="tab-entry">
+    <form class="card" id="tradeForm">
+      <h2>
+        <span id="formTitle">Log Today's Session</span>
+        <span class="mut" id="lotQtyHint">1 Lot = 65 Qty</span>
+      </h2>
+
+      <div class="seg">
+        <button type="button" id="segTrade" class="active">Taken Trade</button>
+        <button type="button" id="segSkip">No Trade Day</button>
+      </div>
+
+      <div class="two">
+        <div>
+          <label for="fDate">Date</label>
+          <input type="date" id="fDate" required>
+        </div>
+        <div>
+          <label for="fDayType">Day Type</label>
+          <select id="fDayType">
+            <option value="Normal/Sideways">Normal / Sideways</option>
+            <option value="Small Gap (40-80)">Small Gap (40–80 pts)</option>
+            <option value="Large Gap (120+)">Large Gap (120+ pts)</option>
+            <option value="Runaway Trend">Runaway Trend</option>
+            <option value="Tuesday Expiry">Tuesday Expiry</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tradeFields">
+        <div class="two">
+          <div>
+            <label for="fSide">Direction</label>
+            <select id="fSide">
+              <option value="CE">CE (Bullish)</option>
+              <option value="PE">PE (Bearish)</option>
+            </select>
+          </div>
+          <div>
+            <label for="fStrike">Strike (Optional)</label>
+            <input type="text" id="fStrike" placeholder="e.g. 24500 CE" maxlength="20">
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label for="fLevel">Level Tag</label>
+            <select id="fLevel">
+              <option value="#PDH">#PDH (Prev Day High)</option>
+              <option value="#PDL">#PDL (Prev Day Low)</option>
+              <option value="#PDC">#PDC (Prev Day Close)</option>
+              <option value="#LastUTurn">#LastUTurn</option>
+            </select>
+          </div>
+          <div>
+            <label for="fExec">Execution Tag</label>
+            <select id="fExec">
+              <option value="#SweepReclaim">#SweepReclaim (Valid)</option>
+              <option value="#EarlyTouch">#EarlyTouch (Mistake)</option>
+              <option value="#FOMO">#FOMO (Mistake)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label for="fEntry">Entry Premium (₹)</label>
+            <input type="number" id="fEntry" step="0.05" min="0" inputmode="decimal" placeholder="65.00">
+          </div>
+          <div>
+            <label for="fExit">Exit Premium (₹)</label>
+            <input type="number" id="fExit" step="0.05" min="0" inputmode="decimal" placeholder="82.00">
+          </div>
+          <div>
+            <label for="fSl">Planned SL (Pts)</label>
+            <input type="number" id="fSl" step="0.5" min="0" inputmode="decimal" placeholder="7.5">
+          </div>
+          <div>
+            <label for="fLots">Lots</label>
+            <input type="number" id="fLots" step="1" min="1" value="1" inputmode="numeric">
+          </div>
+          <div>
+            <label for="fCharges">Brokerage &amp; Taxes (₹)</label>
+            <input type="number" id="fCharges" step="1" min="0" value="60" inputmode="decimal">
+          </div>
+          <div>
+            <label for="fMins">Hold Duration (Mins)</label>
+            <input type="number" id="fMins" step="1" min="0" inputmode="numeric" placeholder="18">
+          </div>
+        </div>
+
+        <label class="check-row" id="tueWrap" hidden>
+          <input type="checkbox" id="fNextExp">
+          <span>Tuesday detected: I traded Next Week's Expiry (not current expiry)</span>
+        </label>
+
+        <div class="preview-strip">
+          <div><span>Points</span><b id="pvPts">–</b></div>
+          <div><span>Gross P&amp;L</span><b id="pvGross">–</b></div>
+          <div><span>Net P&amp;L</span><b id="pvNet">–</b></div>
+        </div>
+      </div>
+
+      <div id="skipFields" hidden>
+        <label for="fReason">Reason for #NoTradeDay</label>
+        <select id="fReason">
+          <option value="No Sweep & Reclaim setup">No Sweep &amp; Reclaim setup</option>
+          <option value="Tuesday Expiry skipped">Tuesday Expiry skipped</option>
+          <option value="Runaway Trend day">Runaway Trend day</option>
+          <option value="Premium out of range / Volatility">Premium out of range / Volatility</option>
+          <option value="Personal / Market holiday">Personal / Market holiday</option>
+        </select>
+      </div>
+
+      <label for="fNote">Session Notes / Chart Observation</label>
+      <textarea id="fNote" rows="2" maxlength="500" placeholder="What did you notice on the 1m reclaim? Any emotion to note?"></textarea>
+
+      <div id="ruleBox" class="alert warn" hidden></div>
+      <div id="formMsg" class="mut" role="status" style="margin-top:8px;font-weight:600"></div>
+
+      <div class="two" style="margin-top:10px">
+        <button type="submit" class="btn pri" id="btnSave">Save Entry</button>
+        <button type="button" class="btn" id="btnReset">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- TAB 2: DASHBOARD -->
+  <section id="tab-stats" hidden>
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card" style="margin-top:12px">
+      <h2><span>Equity Curve</span><span class="mut" id="curveRange"></span></h2>
+      <div class="chart-box" id="curveBox"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>Monthly Summary</h2>
+      <div class="tbl-wrap" id="monthSummary"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>AI Review &amp; Data Export</h2>
+      <div class="mut" style="margin-bottom:10px">Copy your structured Save Your Trade report to paste into Gemini/Claude, or export CSV/JSON backup.</div>
+      <button type="button" class="btn pri full" id="btnCopyReport">Copy AI Review Report</button>
+      <textarea id="reportFallback" rows="6" hidden readonly style="margin-top:8px;font-size:12px"></textarea>
+      <div class="two" style="margin-top:8px">
+        <button type="button" class="btn" id="btnCsv">Export CSV</button>
+        <button type="button" class="btn" id="btnBackup">JSON Backup</button>
+      </div>
+      <label for="fRestore" style="margin-top:10px">Restore from JSON Backup</label>
+      <input type="file" id="fRestore" accept=".json,application/json">
+      <div class="mut" id="backupMsg" role="status" style="margin-top:6px;font-weight:600"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: HISTORY -->
+  <section id="tab-history" hidden>
+    <div class="card">
+      <h2><span>Trade &amp; Discipline Log</span><span class="mut" id="histCount">0 entries</span></h2>
+      <div class="chips" id="filterChips">
+        <button type="button" class="chip active" data-f="all">All</button>
+        <button type="button" class="chip" data-f="win">Wins</button>
+        <button type="button" class="chip" data-f="loss">Losses</button>
+        <button type="button" class="chip" data-f="skip">Skipped</button>
+        <button type="button" class="chip" data-f="break">Rule Breaks</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PLAN -->
+  <section id="tab-plan" hidden>
+    <div class="card">
+      <h2><span>Pre-Market 9:15 AM Checklist</span><span class="mut" id="chkProgress">0/6</span></h2>
+      <div class="checklist" id="checklistBox"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>12-Month Compounding Roadmap</h2>
+      <div class="mut" style="margin-bottom:8px">Assumes 10 trades/month, 50% win rate, 1:2 R:R (7.5 pt SL vs 15 pt Target), ~₹60/lot charges. Step down lot size immediately on drawdown.</div>
+      <div class="tbl-wrap" id="roadmapTable"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>Core Strategy Rules</h2>
+      <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px">
+        <li><b>Zero Indicators:</b> Mark only 4 zones (10–15 pts wide) on 15m/1h chart before 9:15 AM: <b>PDH, PDL, PDC, Last U-Turn</b>.</li>
+        <li><b>1-Min Sweep &amp; Reclaim:</b> Never buy first touch. Wait for SL sweep below/above zone + 1m reclaim close (or Micro W/M pattern).</li>
+        <li><b>Strike &amp; Sizing:</b> 1–2 strikes OTM (₹55–₹75). Strictly 1 Lot (65 Qty) until capital crosses ₹12,350.</li>
+        <li><b>Risk &amp; Time Stop:</b> Max 7–8 pts SL (~₹450–₹500/lot), Min 15–18 pts Target (1:2+ R:R), Exit in 30–40 mins if flat.</li>
+        <li><b>Gap &amp; Skip Rules:</b> 40–80 pt gap → wait till 9:30 AM. 120+ pt gap → wait till 9:45 AM. Skip Tuesday current expiry &amp; Runaway Trend days.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav aria-label="Main Navigation">
+  <button type="button" data-tab="entry" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+    Entry
+  </button>
+  <button type="button" data-tab="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+    Dashboard
+  </button>
+  <button type="button" data-tab="history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    History
+  </button>
+  <button type="button" data-tab="plan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Plan
+  </button>
+</nav>
+
+<!-- Settings Modal -->
+<div class="modal-bg" id="settingsModal" hidden>
+  <div class="modal">
+    <h2><span>Plan Parameters</span><button type="button" class="btn sm" id="btnCloseSettings">Close</button></h2>
+    <div class="two">
+      <div><label for="sStart">Starting Capital (₹)</label><input type="number" id="sStart" min="1000" step="500"></div>
+      <div><label for="sGoal">Target Capital (₹)</label><input type="number" id="sGoal" min="5000" step="5000"></div>
+      <div><label for="sQty">Nifty Lot Size (Qty)</label><input type="number" id="sQty" min="1" step="1"></div>
+      <div><label for="sChg">Est. Charges / Lot (₹)</label><input type="number" id="sChg" min="0" step="5"></div>
+      <div><label for="sMaxSl">Max Stop-Loss (Pts)</label><input type="number" id="sMaxSl" min="1" step="0.5"></div>
+      <div><label for="sTimeStop">Time Stop (Mins)</label><input type="number" id="sTimeStop" min="5" step="5"></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <button type="button" class="btn pri" id="btnSaveSettings">Save Parameters</button>
+      <button type="button" class="btn" id="btnDefaultSettings">Reset Defaults</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const STORAGE_KEY = 'syt_goal_tracker_entries_v1';
+const SETTINGS_KEY = 'syt_goal_tracker_settings_v1';
+const CHECKLIST_KEY = 'syt_goal_tracker_chk_v1';
+const THEME_KEY = 'syt_goal_tracker_theme_v1';
+
+const DEFAULT_SETTINGS = {
+  startCapital: 5000,
+  goalCapital: 100000,
+  lotSize: 65,
+  chargesPerLot: 60,
+  maxSlPts: 8,
+  timeStopMins: 40
+};
+
+const ROADMAP = [
+  { m: 'Month 1',  start: 5000,  lots: 1,  profit: 1838,  end: 6838,   focus: 'Survival & zero rule breaks' },
+  { m: 'Month 2',  start: 6838,  lots: 1,  profit: 1838,  end: 8675,   focus: 'Build execution confidence' },
+  { m: 'Month 3',  start: 8675,  lots: 1,  profit: 1838,  end: 10512,  focus: 'Cross 2x capital mark' },
+  { m: 'Month 4',  start: 10512, lots: 1,  profit: 1838,  end: 12350,  focus: 'Complete 40-trade 1-lot test' },
+  { m: 'Month 5',  start: 12350, lots: 2,  profit: 3675,  end: 16025,  focus: 'Scale to 2 lots' },
+  { m: 'Month 6',  start: 16025, lots: 2,  profit: 3675,  end: 19700,  focus: 'Compounding momentum begins' },
+  { m: 'Month 7',  start: 19700, lots: 3,  profit: 5512,  end: 25212,  focus: 'Can afford ATM strikes (₹100+)' },
+  { m: 'Month 8',  start: 25212, lots: 4,  profit: 7350,  end: 32562,  focus: 'Quarter-lakh crossed' },
+  { m: 'Month 9',  start: 32562, lots: 6,  profit: 11025, end: 43588,  focus: 'Strict emotional control on SL' },
+  { m: 'Month 10', start: 43588, lots: 8,  profit: 14700, end: 58288,  focus: 'Half-lakh milestone achieved' },
+  { m: 'Month 11', start: 58288, lots: 10, profit: 18375, end: 76663,  focus: 'Maintain 1:2 RR discipline' },
+  { m: 'Month 12', start: 76663, lots: 14, profit: 25725, end: 102388, focus: '₹1,00,000 Goal Achieved' }
+];
+
+const CHECKLIST_ITEMS = [
+  'Marked PDH, PDL, PDC & Last U-Turn (10–15 pt zones) on 15m/1h chart before 9:15 AM',
+  'Checked if today is Tuesday Expiry (skip current expiry or trade next week)',
+  'Confirmed gap size (40–80 pts → wait 9:30 AM; 120+ pts → wait 9:45 AM)',
+  'Verified 1–2 strikes OTM premium is in ₹55–₹75 range (or allowed tier)',
+  'Committed to ZERO first-touch entries — only 1m Sweep & Reclaim / Micro W-M',
+  'Accepted Max 1 Trade Today & strict 7–8 pt SL (~₹450–₹500/lot)'
+];
+
+let settings = loadJSON(SETTINGS_KEY, DEFAULT_SETTINGS);
+let entries = loadJSON(STORAGE_KEY, []);
+let mode = 'trade';
+let editId = null;
+let confirmDeleteId = null;
+let activeFilter = 'all';
+let chargesManuallyEdited = false;
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? { ...fallback, ...JSON.parse(raw) } : (Array.isArray(fallback) ? [] : { ...fallback });
+  } catch {
+    return Array.isArray(fallback) ? [] : { ...fallback };
+  }
+}
+function loadEntries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+entries = loadEntries();
+
+const money = (n) => (n < 0 ? '-' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
+const signedMoney = (n) => (n > 0 ? '+' : '') + money(n);
+const todayStr = () => {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
+const isTuesday = (s) => s ? new Date(s + 'T00:00:00Z').getUTCDay() === 2 : false;
+
+function allowedLots(cap) {
+  if (cap >= 76663) return 14;
+  if (cap >= 58288) return 10;
+  if (cap >= 43588) return 8;
+  if (cap >= 32562) return 6;
+  if (cap >= 25212) return 4;
+  if (cap >= 19700) return 3;
+  if (cap >= 12350) return 2;
+  return 1;
+}
+
+function sortedEntries() {
+  return [...entries].sort((a, b) => a.date.localeCompare(b.date) || (a.created || 0) - (b.created || 0));
+}
+
+function calcMetrics(t) {
+  if (t.kind !== 'trade') return { pts: 0, gross: 0, net: 0 };
+  const qty = (t.lots || 1) * (t.lotSize || settings.lotSize);
+  const pts = (t.exit || 0) - (t.entry || 0);
+  const gross = pts * qty;
+  const net = gross - (t.charges || 0);
+  return { pts, gross, net };
+}
+
+function evaluateRules(t, priorEntries) {
+  if (t.kind !== 'trade') return [];
+  const issues = [];
+  const priorCap = settings.startCapital + priorEntries.reduce((s, x) => s + calcMetrics(x).net, 0);
+  const maxL = allowedLots(priorCap);
+
+  if (priorEntries.some((x) => x.kind === 'trade' && x.date === t.date))
+    issues.push('More than 1 trade in a day');
+  if (priorEntries.filter((x) => x.kind === 'trade' && x.date.slice(0, 7) === t.date.slice(0, 7)).length >= 10)
+    issues.push('Exceeded 10 trades/month limit');
+  if (t.exec !== '#SweepReclaim')
+    issues.push('Non-plan execution (' + t.exec + ')');
+  if (t.dayType === 'Runaway Trend')
+    issues.push('Traded on a Runaway Trend day');
+  if ((t.lots || 1) > maxL)
+    issues.push('Position size ' + t.lots + ' lot(s) exceeds allowed ' + maxL + ' lot(s)');
+  if (!(t.sl > 0))
+    issues.push('Stop-loss not defined');
+  else if (t.sl > settings.maxSlPts)
+    issues.push('Planned SL > ' + settings.maxSlPts + ' pts');
+  if ((t.entry - t.exit) > settings.maxSlPts + 0.01)
+    issues.push('Actual loss exceeded ' + settings.maxSlPts + ' pts SL');
+  if (t.mins > settings.timeStopMins)
+    issues.push('Held longer than ' + settings.timeStopMins + ' min time-stop');
+  if (isTuesday(t.date) && !t.nextExp)
+    issues.push('Traded Tuesday current weekly expiry');
+
+  return issues;
+}
+
+function analyseAll() {
+  const s = sortedEntries();
+  let cap = settings.startCapital;
+  return s.map((t, i) => {
+    const m = calcMetrics(t);
+    const breaks = evaluateRules(t, s.slice(0, i));
+    cap += m.net;
+    return { t, ...m, cap, breaks };
+  });
+}
+
+function readForm() {
+  return {
+    kind: mode,
+    date: $('fDate').value,
+    dayType: $('fDayType').value,
+    side: $('fSide').value,
+    strike: $('fStrike').value.trim(),
+    level: $('fLevel').value,
+    exec: mode === 'trade' ? $('fExec').value : '#NoTradeDay',
+    entry: parseFloat($('fEntry').value) || 0,
+    exit: parseFloat($('fExit').value) || 0,
+    sl: parseFloat($('fSl').value) || 0,
+    lots: parseInt($('fLots').value, 10) || 1,
+    lotSize: settings.lotSize,
+    charges: parseFloat($('fCharges').value) || 0,
+    mins: parseInt($('fMins').value, 10) || 0,
+    nextExp: $('fNextExp').checked,
+    reason: $('fReason').value,
+    note: $('fNote').value.trim()
+  };
+}
+
+function updatePreview() {
+  const t = readForm();
+  const tue = isTuesday(t.date);
+  $('tueWrap').hidden = !(mode === 'trade' && tue);
+
+  const hasPrices = mode === 'trade' && $('fEntry').value !== '' && $('fExit').value !== '';
+  if (hasPrices) {
+    const m = calcMetrics(t);
+    $('pvPts').textContent = (m.pts > 0 ? '+' : '') + m.pts.toFixed(1);
+    $('pvPts').className = m.pts >= 0 ? 'up' : 'dn';
+    $('pvGross').textContent = signedMoney(m.gross);
+    $('pvGross').className = m.gross >= 0 ? 'up' : 'dn';
+    $('pvNet').textContent = signedMoney(m.net);
+    $('pvNet').className = m.net >= 0 ? 'up' : 'dn';
+  } else {
+    $('pvPts').textContent = '–'; $('pvPts').className = '';
+    $('pvGross').textContent = '–'; $('pvGross').className = '';
+    $('pvNet').textContent = '–'; $('pvNet').className = '';
+  }
+
+  const existing = entries.find((x) => x.id === editId);
+  const created = existing ? existing.created : Date.now();
+  const prior = sortedEntries().filter((x) => x.id !== editId && (x.date < t.date || (x.date === t.date && (x.created || 0) < created)));
+  const priorCap = settings.startCapital + prior.reduce((s, x) => s + calcMetrics(x).net, 0);
+
+  const lines = [];
+  let hasBreak = false;
+  if (mode === 'trade') {
+    const issues = hasPrices ? evaluateRules(t, prior) : [];
+    issues.forEach((msg) => { lines.push('Rule Break: ' + msg); hasBreak = true; });
+    if (t.sl > 0 && t.lots > 0) {
+      const risk = t.sl * settings.lotSize * t.lots + t.charges;
+      const pct = priorCap > 0 ? ((risk / priorCap) * 100).toFixed(1) : '100';
+      lines.push('Estimated SL Risk: ' + money(risk) + ' (' + pct + '% of capital)');
+    }
+  }
+  const box = $('ruleBox');
+  box.hidden = lines.length === 0;
+  box.className = 'alert ' + (hasBreak ? 'danger' : 'warn');
+  box.innerHTML = lines.map((l) => '<div>' + escapeHtml(l) + '</div>').join('');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function setMode(m) {
+  mode = m;
+  $('segTrade').classList.toggle('active', m === 'trade');
+  $('segSkip').classList.toggle('active', m === 'skip');
+  $('tradeFields').hidden = m !== 'trade';
+  $('skipFields').hidden = m !== 'skip';
+  updatePreview();
+}
+
+function resetForm() {
+  editId = null;
+  chargesManuallyEdited = false;
+  $('tradeForm').reset();
+  const d = todayStr();
+  $('fDate').value = d;
+  if (isTuesday(d)) $('fDayType').value = 'Tuesday Expiry';
+  const a = analyseAll();
+  const curCap = a.length ? a[a.length - 1].cap : settings.startCapital;
+  const recLots = allowedLots(curCap);
+  $('fLots').value = recLots;
+  $('fCharges').value = recLots * settings.chargesPerLot;
+  $('formTitle').textContent = "Log Today's Session";
+  $('btnSave').textContent = 'Save Entry';
+  $('formMsg').textContent = '';
+  setMode('trade');
+}
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+}
+
+function render() {
+  const analysed = analyseAll();
+  const curCap = analysed.length ? analysed[analysed.length - 1].cap : settings.startCapital;
+  const netTotal = curCap - settings.startCapital;
+  const pctGoal = Math.min(100, Math.max(0, (curCap / settings.goalCapital) * 100));
+  const recLots = allowedLots(curCap);
+
+  // Hero
+  $('heroCap').textContent = money(curCap);
+  $('heroSub').textContent = 'Net P&L ' + signedMoney(netTotal) + ' · ' + pctGoal.toFixed(1) + '% of ' + money(settings.goalCapital);
+  $('heroLots').textContent = 'Allowed: ' + recLots + ' Lot' + (recLots > 1 ? 's' : '');
+  $('lotQtyHint').textContent = '1 Lot = ' + settings.lotSize + ' Qty';
+  $('footStart').textContent = money(settings.startCapital);
+  $('footGoal').textContent = money(settings.goalCapital);
+
+  const doneRungs = ROADMAP.filter((r, i) => curCap >= (i === 11 ? settings.goalCapital : r.end)).length;
+  $('rungs').innerHTML = ROADMAP.map((r, i) => {
+    const on = curCap >= (i === 11 ? settings.goalCapital : r.end);
+    const h = 26 + (i * 74) / 11;
+    return '<i class="' + (on ? 'on' : '') + '" style="height:' + h.toFixed(0) + '%"></i>';
+  }).join('');
+  $('footNext').textContent = doneRungs < 12
+    ? 'Next Tier: ' + money(doneRungs === 11 ? settings.goalCapital : ROADMAP[doneRungs].end)
+    : 'Goal Achieved!';
+
+  // Dashboard KPIs
+  const trades = analysed.filter((x) => x.t.kind === 'trade');
+  const wins = trades.filter((x) => x.net > 0);
+  const losses = trades.filter((x) => x.net < 0);
+  const grossWin = wins.reduce((s, x) => s + x.net, 0);
+  const grossLoss = Math.abs(losses.reduce((s, x) => s + x.net, 0));
+  const winRate = trades.length ? Math.round((wins.length / trades.length) * 100) + '%' : '–';
+  const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : (grossWin > 0 ? '∞' : '–');
+  const avgWin = wins.length ? money(grossWin / wins.length) : '–';
+  const avgLoss = losses.length ? '-' + money(grossLoss / losses.length) : '–';
+  const disciplinedCount = analysed.filter((x) => x.breaks.length === 0).length;
+  const discScore = analysed.length ? Math.round((disciplinedCount / analysed.length) * 100) + '%' : '–';
+  const skipped = analysed.length - trades.length;
+  const ruleBreaks = trades.filter((x) => x.breaks.length > 0).length;
+
+  const kpis = [
+    ['Trades Taken', trades.length, ''],
+    ['Win Rate', winRate, wins.length >= losses.length && trades.length ? 'up' : ''],
+    ['Discipline Score', discScore, analysed.length && disciplinedCount === analysed.length ? 'up' : ''],
+    ['Profit Factor', pf, ''],
+    ['Avg Win (Net)', avgWin, 'up'],
+    ['Avg Loss (Net)', avgLoss, 'dn'],
+    ['40-Trade Test', Math.min(trades.length, 40) + ' / 40', ''],
+    ['Skipped / Breaks', skipped + ' skip · ' + ruleBreaks + ' brk', ruleBreaks > 0 ? 'dn' : '']
+  ];
+  $('kpiGrid').innerHTML = kpis.map(([lbl, val, cls]) =>
+    '<div class="kpi"><span>' + lbl + '</span><b class="' + cls + '">' + val + '</b></div>'
+  ).join('');
+
+  // Equity Curve SVG
+  if (trades.length > 0) {
+    const pts = [settings.startCapital, ...trades.map((x) => x.cap)];
+    const lo = Math.min(...pts);
+    const hi = Math.max(...pts);
+    const pad = Math.max(200, (hi - lo) * 0.12);
+    const yMin = lo - pad, yMax = hi + pad;
+    const toX = (i) => (i / Math.max(1, pts.length - 1)) * 300;
+    const toY = (v) => 135 - ((v - yMin) / (yMax - yMin)) * 120;
+    const poly = pts.map((v, i) => toX(i).toFixed(1) + ',' + toY(v).toFixed(1)).join(' ');
+    const area = '0,145 ' + poly + ' 300,145';
+    const baseY = toY(settings.startCapital).toFixed(1);
+    const lastX = toX(pts.length - 1).toFixed(1);
+    const lastY = toY(pts[pts.length - 1]).toFixed(1);
+    $('curveRange').textContent = 'Low ' + money(lo) + ' · High ' + money(hi);
+    $('curveBox').innerHTML = `
+      <svg viewBox="0 0 300 150" preserveAspectRatio="none" role="img" aria-label="Equity curve">
+        <defs>
+          <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--brand)" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="var(--brand)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="${baseY}" x2="300" y2="${baseY}" stroke="var(--border)" stroke-dasharray="4 4" stroke-width="1"/>
+        <polygon points="${area}" fill="url(#cg)"/>
+        <polyline fill="none" stroke="var(--brand)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${poly}"/>
+        <circle cx="${lastX}" cy="${lastY}" r="4" fill="var(--brand)"/>
+      </svg>`;
+  } else {
+    $('curveRange').textContent = '';
+    $('curveBox').innerHTML = '<div class="mut">Log your first trade to see your live equity curve.</div>';
+  }
+
+  // Monthly Summary
+  const byMonth = {};
+  analysed.forEach((x) => {
+    const ym = x.t.date.slice(0, 7);
+    const o = byMonth[ym] || (byMonth[ym] = { trades: 0, skips: 0, breaks: 0, net: 0 });
+    if (x.t.kind === 'trade') {
+      o.trades++;
+      o.net += x.net;
+      if (x.breaks.length) o.breaks++;
+    } else {
+      o.skips++;
+    }
+  });
+  const mKeys = Object.keys(byMonth).sort();
+  if (mKeys.length) {
+    $('monthSummary').innerHTML = '<table><thead><tr><th>Month</th><th>Trades</th><th>Skips</th><th>Breaks</th><th>Net P&amp;L</th></tr></thead><tbody>' +
+      mKeys.map((k) => {
+        const o = byMonth[k];
+        return '<tr><td>' + k + '</td><td>' + o.trades + '</td><td>' + o.skips + '</td><td class="' + (o.breaks ? 'dn' : '') + '">' + o.breaks + '</td><td class="' + (o.net >= 0 ? 'up' : 'dn') + '"><b>' + signedMoney(o.net) + '</b></td></tr>';
+      }).join('') + '</tbody></table>';
+  } else {
+    $('monthSummary').innerHTML = '<div class="mut">No monthly data yet.</div>';
+  }
+
+  // History List
+  const filtered = analysed.slice().reverse().filter((x) => {
+    if (activeFilter === 'win') return x.t.kind === 'trade' && x.net > 0;
+    if (activeFilter === 'loss') return x.t.kind === 'trade' && x.net <= 0;
+    if (activeFilter === 'skip') return x.t.kind === 'skip';
+    if (activeFilter === 'break') return x.breaks.length > 0;
+    return true;
+  });
+  $('histCount').textContent = filtered.length + ' of ' + analysed.length;
+  if (!filtered.length) {
+    $('historyList').innerHTML = '<div class="mut" style="padding:12px 0">No entries match this filter.</div>';
+  } else {
+    $('historyList').innerHTML = '';
+    filtered.forEach((item) => {
+      const { t, pts, net, cap, breaks } = item;
+      const div = document.createElement('div');
+      div.className = 'entry-item';
+      const isTrade = t.kind === 'trade';
+      const statusBadge = !isTrade
+        ? '<span class="badge skip">#NoTradeDay</span>'
+        : (breaks.length ? '<span class="badge break">RULE BREAK</span>' : '<span class="badge valid">VALID</span>');
+      const resBadge = !isTrade
+        ? ''
+        : (net > 0 ? '<span class="badge win">WIN</span>' : '<span class="badge loss">LOSS</span>');
+      const title = isTrade
+        ? escapeHtml(t.date) + ' · ' + escapeHtml(t.side) + (t.strike ? ' ' + escapeHtml(t.strike) : '')
+        : escapeHtml(t.date) + ' · Skipped Session';
+      const pnlHtml = isTrade
+        ? '<b class="' + (net >= 0 ? 'up' : 'dn') + '">' + signedMoney(net) + '</b>'
+        : '<span class="mut">₹0</span>';
+
+      div.innerHTML = `
+        <div class="row"><b>${title}</b>${pnlHtml}</div>
+        <div class="entry-meta">
+          ${resBadge} ${statusBadge}
+          <span class="badge neutral">${escapeHtml(t.dayType || 'Normal/Sideways')}</span>
+          ${isTrade ? `<span class="badge neutral">${escapeHtml(t.level)}</span><span class="badge neutral">${escapeHtml(t.exec)}</span>` : ''}
+        </div>
+        <div class="mut">${isTrade
+          ? `${t.entry} → ${t.exit} (${pts > 0 ? '+' : ''}${pts.toFixed(1)} pts) · ${t.lots} lot · SL ${t.sl || 0} · ${t.mins || 0}m · Cap ${money(cap)}`
+          : escapeHtml(t.reason || 'Skipped')
+        }</div>
+        ${breaks.length ? `<div class="dn" style="font-size:12px;margin-top:4px;font-weight:600">⚠ ${escapeHtml(breaks.join(' · '))}</div>` : ''}
+        ${t.note ? `<div style="font-size:12.5px;margin-top:5px">${escapeHtml(t.note)}</div>` : ''}
+      `;
+
+      const act = document.createElement('div');
+      act.className = 'entry-actions';
+      const btnE = document.createElement('button');
+      btnE.type = 'button';
+      btnE.className = 'btn sm';
+      btnE.textContent = 'Edit';
+      btnE.onclick = () => startEdit(t);
+
+      const btnD = document.createElement('button');
+      btnD.type = 'button';
+      btnD.className = 'btn sm';
+      btnD.textContent = confirmDeleteId === t.id ? 'Confirm Delete?' : 'Delete';
+      if (confirmDeleteId === t.id) { btnD.style.color = 'var(--dn)'; btnD.style.borderColor = 'var(--dn)'; }
+      btnD.onclick = () => {
+        if (confirmDeleteId !== t.id) { confirmDeleteId = t.id; render(); return; }
+        confirmDeleteId = null;
+        entries = entries.filter((x) => x.id !== t.id);
+        persist();
+        if (editId === t.id) resetForm();
+        render();
+      };
+      act.append(btnE, btnD);
+      div.append(act);
+      $('historyList').append(div);
+    });
+  }
+
+  // Roadmap Table
+  $('roadmapTable').innerHTML = '<table><thead><tr><th>Month</th><th>Start</th><th>Lots</th><th>Target End</th><th>Focus</th></tr></thead><tbody>' +
+    ROADMAP.map((r, i) => '<tr class="' + (i === doneRungs ? 'cur' : '') + '"><td>' + r.m + '</td><td>' + money(r.start) + '</td><td>' + r.lots + '</td><td>' + money(r.end) + '</td><td style="text-align:left;white-space:normal">' + r.focus + '</td></tr>').join('') +
+    '</tbody></table>';
+
+  renderChecklist();
+  updatePreview();
+}
+
+function startEdit(t) {
+  editId = t.id;
+  chargesManuallyEdited = true;
+  setMode(t.kind);
+  $('fDate').value = t.date;
+  $('fDayType').value = t.dayType || 'Normal/Sideways';
+  if (t.kind === 'trade') {
+    $('fSide').value = t.side || 'CE';
+    $('fStrike').value = t.strike || '';
+    $('fLevel').value = t.level || '#PDH';
+    $('fExec').value = t.exec || '#SweepReclaim';
+    $('fEntry').value = t.entry;
+    $('fExit').value = t.exit;
+    $('fSl').value = t.sl || '';
+    $('fLots').value = t.lots || 1;
+    $('fCharges').value = t.charges || 0;
+    $('fMins').value = t.mins || '';
+    $('fNextExp').checked = !!t.nextExp;
+  } else {
+    $('fReason').value = t.reason || 'No Sweep & Reclaim setup';
+  }
+  $('fNote').value = t.note || '';
+  $('formTitle').textContent = 'Edit Entry';
+  $('btnSave').textContent = 'Update Entry';
+  switchTab('entry');
+  updatePreview();
+}
+
+function renderChecklist() {
+  const today = todayStr();
+  let state = { date: today, checked: [] };
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || 'null');
+    if (raw && raw.date === today && Array.isArray(raw.checked)) state = raw;
+  } catch {}
+  $('chkProgress').textContent = state.checked.length + '/' + CHECKLIST_ITEMS.length;
+  $('checklistBox').innerHTML = '';
+  CHECKLIST_ITEMS.forEach((txt, idx) => {
+    const isDone = state.checked.includes(idx);
+    const lbl = document.createElement('label');
+    lbl.className = 'chk-item' + (isDone ? ' done' : '');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = isDone;
+    cb.onchange = () => {
+      const next = cb.checked ? [...new Set([...state.checked, idx])] : state.checked.filter((i) => i !== idx);
+      localStorage.setItem(CHECKLIST_KEY, JSON.stringify({ date: today, checked: next }));
+      renderChecklist();
+    };
+    const span = document.createElement('span');
+    span.textContent = txt;
+    lbl.append(cb, span);
+    $('checklistBox').append(lbl);
+  });
+}
+
+function switchTab(name) {
+  ['entry', 'stats', 'history', 'plan'].forEach((t) => {
+    $('tab-' + t).hidden = t !== name;
+  });
+  document.querySelectorAll('nav button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tab === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// Events
+$('segTrade').onclick = () => setMode('trade');
+$('segSkip').onclick = () => setMode('skip');
+$('btnReset').onclick = resetForm;
+
+$('fDate').onchange = () => {
+  if (isTuesday($('fDate').value)) $('fDayType').value = 'Tuesday Expiry';
+  else if ($('fDayType').value === 'Tuesday Expiry') $('fDayType').value = 'Normal/Sideways';
+  updatePreview();
+};
+
+$('tradeForm').oninput = (e) => {
+  if (e.target.id === 'fCharges') chargesManuallyEdited = true;
+  if (e.target.id === 'fLots' && !chargesManuallyEdited) {
+    $('fCharges').value = (parseInt($('fLots').value, 10) || 1) * settings.chargesPerLot;
+  }
+  updatePreview();
+};
+
+$('tradeForm').onsubmit = (e) => {
+  e.preventDefault();
+  const t = readForm();
+  if (!t.date) { $('formMsg').textContent = 'Please select a date.'; return; }
+  if (mode === 'trade') {
+    if ($('fEntry').value === '' || $('fExit').value === '' || !(t.entry > 0) || !(t.lots >= 1)) {
+      $('formMsg').textContent = 'Please enter valid Entry Premium, Exit Premium, and Lots.';
+      return;
+    }
+  }
+  const existing = entries.find((x) => x.id === editId);
+  t.id = editId || (t.date + '-' + Date.now().toString(36));
+  t.created = existing ? existing.created : Date.now();
+  entries = [...entries.filter((x) => x.id !== t.id), t];
+  persist();
+  const wasEdit = !!editId;
+  resetForm();
+  render();
+  $('formMsg').textContent = wasEdit ? 'Entry updated successfully.' : 'Session saved to SYT Goal Tracker.';
+};
+
+document.querySelectorAll('nav button').forEach((b) => {
+  b.onclick = () => switchTab(b.dataset.tab);
+});
+
+$('filterChips').onclick = (e) => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  activeFilter = btn.dataset.f;
+  document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === btn));
+  render();
+};
+
+// AI Report Copy
+$('btnCopyReport').onclick = async () => {
+  const analysed = analyseAll();
+  const curCap = analysed.length ? analysed[analysed.length - 1].cap : settings.startCapital;
+  const tradesCount = analysed.filter((x) => x.t.kind === 'trade').length;
+  const header = `Hi, I am Sukhendu (founder of Save Your Trade - saveyourtrade.in). Review my performance and discipline on my ₹5,000 to ₹1,00,000 Nifty 50 zero-indicator S&R + 1m Sweep & Reclaim plan.\nCurrent Capital: ${money(curCap)} | Trades Logged: ${tradesCount} | Total Sessions: ${analysed.length}\n---\n`;
+  const rows = analysed.map(({ t, pts, net, breaks }) => {
+    if (t.kind === 'skip') return `${t.date} | ${t.dayType} | #NoTradeDay (${t.reason})${t.note ? ' | ' + t.note : ''}`;
+    return `${t.date} | ${t.dayType} | ${t.side} ${t.strike || ''} | ${t.level} | ${t.exec} | ${t.entry}->${t.exit} (${pts.toFixed(1)} pts) | ${t.lots}L | SL ${t.sl} | ${t.mins}m | Net ${Math.round(net)} | ${breaks.length ? 'BREAK: ' + breaks.join('; ') : 'VALID'}${t.note ? ' | ' + t.note : ''}`;
+  }).join('\n');
+  const fullText = header + (rows || 'No entries logged yet.');
+  try {
+    await navigator.clipboard.writeText(fullText);
+    $('btnCopyReport').textContent = 'Copied! Ready to Paste';
+    setTimeout(() => { $('btnCopyReport').textContent = 'Copy AI Review Report'; }, 2000);
+  } catch {
+    $('reportFallback').hidden = false;
+    $('reportFallback').value = fullText;
+    $('reportFallback').select();
+  }
+};
+
+// CSV Export
+$('btnCsv').onclick = () => {
+  const analysed = analyseAll();
+  const cols = ['Date','DayType','Kind','Direction','Strike','LevelTag','ExecutionTag','Lots','Qty','Entry','Exit','Points','GrossPnL','Charges','NetPnL','RunningCapital','RuleStatus','RuleBreaks','HoldMins','Notes'];
+  const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [cols.join(',')];
+  analysed.forEach(({ t, pts, gross, net, cap, breaks }) => {
+    const qty = t.kind === 'trade' ? (t.lots || 1) * (t.lotSize || settings.lotSize) : 0;
+    const st = t.kind === 'skip' ? 'DISCIPLINED' : (breaks.length ? 'RULE BREAK' : 'VALID');
+    lines.push([
+      t.date, t.dayType, t.kind, t.kind === 'trade' ? t.side : 'No Trade', t.strike || '',
+      t.kind === 'trade' ? t.level : 'N/A', t.exec, t.kind === 'trade' ? t.lots : 0, qty,
+      t.kind === 'trade' ? t.entry : '', t.kind === 'trade' ? t.exit : '',
+      t.kind === 'trade' ? pts.toFixed(2) : '', t.kind === 'trade' ? gross.toFixed(2) : '',
+      t.kind === 'trade' ? t.charges : 0, t.kind === 'trade' ? net.toFixed(2) : 0,
+      cap.toFixed(2), st, breaks.join('; '), t.mins || 0, t.kind === 'skip' ? (t.reason + (t.note ? ' - ' + t.note : '')) : (t.note || '')
+    ].map(esc).join(','));
+  });
+  downloadBlob(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' }), 'SYT_Goal_Tracker_' + todayStr() + '.csv');
+};
+
+// JSON Backup & Restore
+$('btnBackup').onclick = () => {
+  const payload = { app: 'SYT Goal Tracker', version: 1, exportedAt: new Date().toISOString(), settings, entries };
+  downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'SYT_Goal_Tracker_Backup_' + todayStr() + '.json');
+  $('backupMsg').textContent = 'Backup downloaded.';
+};
+
+$('fRestore').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const parsed = JSON.parse(await f.text());
+    const list = Array.isArray(parsed) ? parsed : parsed.entries;
+    if (!Array.isArray(list)) throw new Error('Invalid');
+    const map = new Map(entries.map((x) => [x.id, x]));
+    let added = 0;
+    list.forEach((x) => {
+      if (x && x.id && typeof x.date === 'string' && (x.kind === 'trade' || x.kind === 'skip')) {
+        map.set(x.id, x);
+        added++;
+      }
+    });
+    entries = [...map.values()];
+    if (parsed.settings && typeof parsed.settings === 'object') {
+      settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    }
+    persist();
+    render();
+    $('backupMsg').textContent = 'Restored ' + added + ' entries successfully.';
+  } catch {
+    $('backupMsg').textContent = 'Invalid backup file. Please select a valid SYT JSON backup.';
+  }
+  e.target.value = '';
+};
+
+function downloadBlob(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+// Settings Modal
+$('btnSettings').onclick = () => {
+  $('sStart').value = settings.startCapital;
+  $('sGoal').value = settings.goalCapital;
+  $('sQty').value = settings.lotSize;
+  $('sChg').value = settings.chargesPerLot;
+  $('sMaxSl').value = settings.maxSlPts;
+  $('sTimeStop').value = settings.timeStopMins;
+  $('settingsModal').hidden = false;
+};
+$('btnCloseSettings').onclick = () => { $('settingsModal').hidden = true; };
+$('settingsModal').onclick = (e) => { if (e.target === $('settingsModal')) $('settingsModal').hidden = true; };
+$('btnSaveSettings').onclick = () => {
+  settings = {
+    startCapital: Math.max(100, parseFloat($('sStart').value) || 5000),
+    goalCapital: Math.max(1000, parseFloat($('sGoal').value) || 100000),
+    lotSize: Math.max(1, parseInt($('sQty').value, 10) || 65),
+    chargesPerLot: Math.max(0, parseFloat($('sChg').value) || 60),
+    maxSlPts: Math.max(1, parseFloat($('sMaxSl').value) || 8),
+    timeStopMins: Math.max(5, parseInt($('sTimeStop').value, 10) || 40)
+  };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  $('settingsModal').hidden = true;
+  resetForm();
+  render();
+};
+$('btnDefaultSettings').onclick = () => {
+  settings = { ...DEFAULT_SETTINGS };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  $('settingsModal').hidden = true;
+  resetForm();
+  render();
+};
+
+// Theme Toggle
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  $('btnTheme').textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem(THEME_KEY, t);
+}
+const savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+applyTheme(savedTheme);
+$('btnTheme').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+// PWA Service Worker & Persistence
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(() => {});
+}
+
+resetForm();
+render();
+</script>
+</body>
+</html>
