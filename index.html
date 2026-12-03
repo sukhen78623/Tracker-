@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="bn-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12803f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>5K to 1L Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@700&display=swap">
+<style>
+/* layout: single phone column, app header with capital, bottom tab bar */
+:root{--bg:#f2f7f3;--card:#fff;--fg:#14231a;--mut:#5b6e62;--line:#d5e3d9;--acc:#12803f;--on:#fff;--up:#0e7a3a;--dn:#c0362c;--warn:#8a5a00;--warnbg:#fff3d1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1c1c1c;--fg:#ececec;--mut:#a0a0a0;--line:#333;--acc:#3ecf78;--on:#08210f;--up:#4fd388;--dn:#ff7b6e;--warn:#ffd36b;--warnbg:#33290f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1c1c1c;--fg:#ececec;--mut:#a0a0a0;--line:#333;--acc:#3ecf78;--on:#08210f;--up:#4fd388;--dn:#ff7b6e;--warn:#ffd36b;--warnbg:#33290f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:Roboto,system-ui,sans-serif;font-size:14px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 90px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h2{font-size:14px;margin:0 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;min-width:0}
+.mut{color:var(--mut);font-size:12px}
+.big{font:700 40px/1.1 'Roboto Condensed',Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.rungs{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:44px;margin:10px 0 4px}
+.rungs i{display:block;border-radius:2px;background:var(--line)}
+.rungs i.on{background:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid .box{padding:8px}.grid b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--fg);min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:3px;padding:9px 12px;cursor:pointer}
+button.pri,button.sel{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.check{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--fg);font-size:13px}.check input{width:auto}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:3px;padding:8px 10px;margin-top:10px;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-of-type{border:0}
+.item button{padding:4px 10px;font-size:12px;margin:6px 6px 0 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav button{border:0;padding:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+tr.cur{font-weight:700;color:var(--acc)}
+ul{margin:0;padding-left:18px}li{margin-bottom:6px}
+svg{width:100%;height:120px;display:block}
+</style>
+<main>
+  <div class="box">
+    <div class="mut">Ekhonkar capital</div>
+    <div class="big" id="cap">₹5,000</div>
+    <div id="capsub" class="mut"></div>
+    <div class="rungs" id="rungs" aria-hidden="true"></div>
+    <div class="row mut"><span>₹5,000</span><span id="next"></span><span>₹1,00,000</span></div>
+  </div>
+  <div id="status" class="warn" hidden></div>
+
+  <section id="v-entry">
+    <form class="box" id="form">
+      <h2 id="ftitle">Ajker entry</h2>
+      <div class="two"><button type="button" id="tTrade" class="sel">Trade niyechi</button><button type="button" id="tSkip">No trade day</button></div>
+      <label for="date">Date</label><input type="date" id="date" required>
+      <div id="tradeF">
+        <div class="two">
+          <div><label for="side">CE / PE</label><select id="side"><option>CE</option><option>PE</option></select></div>
+          <div><label for="level">Level</label><select id="level"><option>PDH</option><option>PDL</option><option>PDC</option><option>LastUTurn</option></select></div>
+        </div>
+        <label for="exec">Kibhabe entry niyecho?</label>
+        <select id="exec"><option value="SweepReclaim">Sweep &amp; Reclaim (thik setup)</option><option value="EarlyTouch">Early Touch (bhul)</option><option value="FOMO">FOMO (bhul)</option></select>
+        <div class="two">
+          <div><label for="entry">Entry premium</label><input id="entry" type="number" step="0.05" min="0" inputmode="decimal"></div>
+          <div><label for="exit">Exit premium</label><input id="exit" type="number" step="0.05" min="0" inputmode="decimal"></div>
+          <div><label for="sl">SL (koto point)</label><input id="sl" type="number" step="0.05" min="0" inputmode="decimal"></div>
+          <div><label for="lots">Lot (1 lot = 65)</label><input id="lots" type="number" step="1" min="1" value="1" inputmode="numeric"></div>
+          <div><label for="charges">Brokerage + tax ₹</label><input id="charges" type="number" step="0.01" min="0" value="60" inputmode="decimal"></div>
+          <div><label for="mins">Koto minute hold</label><input id="mins" type="number" step="1" min="0" inputmode="numeric"></div>
+        </div>
+        <label class="check" id="nextWrap"><input type="checkbox" id="nextexp">Tuesday: next week er expiry niyechi</label>
+        <div class="row" style="margin-top:10px"><span class="mut">Net P&amp;L</span><b id="live">–</b></div>
+      </div>
+      <div id="skipF" hidden>
+        <label for="reason">Keno trade nao ni?</label>
+        <select id="reason"><option>Setup paini</option><option>Tuesday expiry</option><option>Runaway trend day</option><option>Market holiday</option><option>Onno karon</option></select>
+      </div>
+      <label for="note">Note (ki shikhle)</label><textarea id="note" rows="2" maxlength="500"></textarea>
+      <div id="rules" class="warn" hidden></div>
+      <div id="msg" class="mut" role="status" style="margin-top:8px"></div>
+      <div class="two" style="margin-top:8px"><button class="pri" type="submit" id="save">Save koro</button><button type="button" id="clear">Clear</button></div>
+    </form>
+  </section>
+
+  <section id="v-stats" hidden>
+    <div class="grid" id="stats"></div>
+    <div class="box" style="margin-top:12px"><h2>Capital curve</h2><div id="curve"></div></div>
+    <div class="box" style="margin-top:12px"><h2>Mash hisebe</h2><div id="months"></div></div>
+    <button id="copy" style="margin-top:12px;width:100%">Report copy koro (Claude e paste korar jonno)</button>
+    <textarea id="report" rows="8" hidden readonly style="margin-top:8px"></textarea>
+    <div class="box" style="margin-top:12px"><h2>Backup</h2><div class="mut">Data sudhu ei phone e thake. Soptahe ekbar backup nao.</div>
+      <button type="button" id="backup" style="margin-top:8px;width:100%">Backup download koro</button>
+      <label for="restore">Backup theke ferot ano</label><input type="file" id="restore" accept=".json,application/json"><div class="mut" id="bmsg" role="status"></div></div>
+  </section>
+
+  <section id="v-history" hidden><div class="box"><h2>Sob entry</h2><div id="list"></div></div></section>
+
+  <section id="v-plan" hidden>
+    <div class="box"><h2>Trade er age porho</h2><ul>
+      <li>9:15 er age 4 ta zone mark koro: PDH, PDL, PDC, Last U-Turn.</li>
+      <li>First touch e kena noy. Sweep, tarpor 1-minute Reclaim.</li>
+      <li>Dine max 1 trade, mashe 8–10 ta.</li>
+      <li>SL 7–8 point, target 15–18 point.</li>
+      <li>Premium ₹55–75, 1–2 strike OTM.</li>
+      <li>30–40 minute e na cholle exit.</li>
+      <li>40–80 point gap: 9:30 porjonto wait. 120+ gap: 9:45 porjonto wait.</li>
+      <li>Tuesday current expiry noy. Runaway trend day te trade noy.</li>
+    </ul></div>
+    <div class="box" style="margin-top:12px"><h2>12 mash er roadmap</h2><div id="road"></div>
+      <p class="mut">Eta ekta onuman: mashe 10 trade, 50% win, 1:2. Guarantee noy. Loss er mash ashbe, tai 12–18 mash ba tar beshi lagte pare, target na-o hote pare.</p></div>
+  </section>
+</main>
+<nav>
+  <button data-v="entry" class="sel">Entry</button><button data-v="stats">Dashboard</button><button data-v="history">History</button><button data-v="plan">Plan</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const START=5000,GOAL=100000,QTY=65,KEY='syt5k';
+const ROAD=[[6838,1],[8675,1],[10512,1],[12350,1],[16025,2],[19700,2],[25212,3],[32562,4],[43588,6],[58288,8],[76663,10],[102388,14]];
+const money=n=>(n<0?'-':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const signed=n=>(n>0?'+':'')+money(n);
+const maxLots=c=>c<12000?1:c<19700?2:c<25000?3:c<32500?4:c<43500?6:c<58000?8:c<76500?10:14;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const isTue=s=>new Date(s+'T00:00:00Z').getUTCDay()===2;
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+let items=[],db=null,ready=false,kind='trade',editId=null,confirmId=null,busy=false,chargesTouched=false;
+
+const sorted=()=>[...items].sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);
+const pnl=t=>t.kind==='trade'?(t.exit-t.entry)*QTY*t.lots-t.charges:0;
+function breaks(t,before){
+  if(t.kind!=='trade')return[];
+  const r=[],cap=START+before.reduce((s,x)=>s+pnl(x),0);
+  if(before.some(x=>x.kind==='trade'&&x.date===t.date))r.push('Dine 1 tar beshi trade');
+  if(before.filter(x=>x.kind==='trade'&&x.date.slice(0,7)===t.date.slice(0,7)).length>=10)r.push('Mashe 10 tar beshi trade');
+  if(t.exec!=='SweepReclaim')r.push('Setup chara entry ('+t.exec+')');
+  if(t.lots>maxLots(cap))r.push('Lot beshi (allowed '+maxLots(cap)+')');
+  if(!(t.sl>0))r.push('SL lekha nei');else if(t.sl>8)r.push('SL 8 point er beshi');
+  if(t.entry-t.exit>8.001)r.push('Loss 8 point er beshi hoyeche');
+  if(isTue(t.date)&&!t.nextexp)r.push('Tuesday current expiry');
+  return r;
+}
+function analyse(){
+  const s=sorted();let cap=START;
+  return s.map((t,i)=>{const b=breaks(t,s.slice(0,i));cap+=pnl(t);return{t,p:pnl(t),cap,b}});
+}
+const read=()=>({kind,date:$('date').value,side:$('side').value,level:$('level').value,exec:$('exec').value,
+  entry:+$('entry').value,exit:+$('exit').value,sl:+$('sl').value,lots:+$('lots').value,charges:+$('charges').value,
+  mins:+$('mins').value,nextexp:$('nextexp').checked,reason:$('reason').value,note:$('note').value.trim()});
+
+function preview(){
+  const t=read();t.created=editId?items.find(x=>x.id===editId)?.created??Date.now():Date.now();
+  $('nextWrap').hidden=!(t.date&&isTue(t.date));
+  const full=kind==='trade'&&$('entry').value!==''&&$('exit').value!=='';
+  $('live').textContent=full?signed(pnl(t)):'–';
+  $('live').className=full?(pnl(t)>=0?'up':'dn'):'';
+  const before=sorted().filter(x=>x.id!==editId&&(x.date<t.date||(x.date===t.date&&x.created<t.created)));
+  const b=full?breaks(t,before):[];
+  const cap=START+before.reduce((s,x)=>s+pnl(x),0),risk=t.sl*QTY*t.lots+t.charges;
+  const lines=b.map(x=>'Rule break: '+x);
+  if(kind==='trade'&&t.sl>0&&t.lots>0)lines.push('SL hit hole loss prai '+money(risk)+' (capital er '+(cap>0?Math.round(risk/cap*100):100)+'%)');
+  $('rules').hidden=!lines.length;$('rules').replaceChildren(...lines.map(x=>el('div',x)));
+}
+function setKind(k){kind=k;$('tTrade').className=k==='trade'?'sel':'';$('tSkip').className=k==='skip'?'sel':'';$('tradeF').hidden=k!=='trade';$('skipF').hidden=k!=='skip';preview()}
+function reset(){editId=null;chargesTouched=false;$('form').reset();$('date').value=today();$('ftitle').textContent='Ajker entry';$('msg').textContent='';setKind('trade')}
+function show(v){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('nav button').forEach(b=>b.className=b.dataset.v===v?'sel':'');scrollTo(0,0)}
+
+function render(){
+  const a=analyse(),cap=a.length?a[a.length-1].cap:START,trades=a.filter(x=>x.t.kind==='trade');
+  $('cap').textContent=money(cap);
+  $('capsub').textContent=ready?('Total P&L '+signed(cap-START)+' · Allowed lot: '+maxLots(cap)):'Data load hochhe…';
+  $('rungs').replaceChildren(...ROAD.map((r,i)=>{const e=el('i',null,cap>=r[0]||(i===11&&cap>=GOAL)?'on':'');e.style.height=(25+i*75/11)+'%';return e}));
+  const done=ROAD.filter((r,i)=>cap>=(i===11?GOAL:r[0])).length;
+  $('next').textContent=done<12?'Next: '+money(done===11?GOAL:ROAD[done][0]):'Goal done';
+  const wins=trades.filter(x=>x.p>0),gp=wins.reduce((s,x)=>s+x.p,0),gl=-trades.filter(x=>x.p<0).reduce((s,x)=>s+x.p,0);
+  const clean=trades.filter(x=>!x.b.length).length;
+  const st=[['Trade',trades.length],['Win rate',trades.length?Math.round(wins.length/trades.length*100)+'%':'–'],['Profit factor',gl?(gp/gl).toFixed(2):'–'],
+    ['Discipline',trades.length?Math.round(clean/trades.length*100)+'%':'–'],['No trade din',a.length-trades.length],['40 trade test',Math.min(trades.length,40)+'/40']];
+  $('stats').replaceChildren(...st.map(([k,v])=>{const d=el('div',null,'box');d.append(el('span',k,'mut'),el('b',v));return d}));
+  if(trades.length){
+    const pts=[START,...trades.map(x=>x.cap)],lo=Math.min(...pts),hi=Math.max(...pts),y=v=>hi===lo?60:110-(v-lo)/(hi-lo)*100;
+    $('curve').innerHTML='<svg viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Capital curve"><polyline fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" points="'+pts.map((v,i)=>(i/(pts.length-1)*300).toFixed(1)+','+y(v).toFixed(1)).join(' ')+'"/></svg>';
+    $('curve').append(el('div','Sobcheye kom '+money(lo)+' · sobcheye beshi '+money(hi),'mut'));
+  }else $('curve').replaceChildren(el('div','Prothom trade save korle graph dekhabe.','mut'));
+  const m={};a.forEach(x=>{const k=x.t.date.slice(0,7),o=m[k]??={n:0,p:0,b:0};if(x.t.kind==='trade'){o.n++;o.p+=x.p;if(x.b.length)o.b++}});
+  $('months').replaceChildren(Object.keys(m).length?table(['Mash','Trade','Break','Net P&L'],Object.keys(m).sort().map(k=>[k,m[k].n,m[k].b,signed(m[k].p)])):el('div','Ekhono kono data nei.','mut'));
+  $('road').replaceChildren(table(['Mash','Lot','Shesh e capital'],ROAD.map((r,i)=>['Month '+(i+1),r[1],money(r[0])]),done));
+  $('list').replaceChildren(...(a.length?a.slice().reverse().map(item):[el('div',ready?'Ekhono kono entry nei. Entry tab theke prothom din ta save koro.':'Load hochhe…','mut')]));
+  preview();
+}
+function table(head,rows,cur){
+  const t=el('table'),h=el('tr');head.forEach(x=>h.append(el('th',x)));t.append(h);
+  rows.forEach((r,i)=>{const tr=el('tr',null,i===cur?'cur':'');r.forEach(c=>tr.append(el('td',c)));t.append(tr)});return t;
+}
+function item({t,p,cap,b}){
+  const d=el('div',null,'item'),top=el('div',null,'row');
+  const trade=t.kind==='trade';
+  top.append(el('b',t.date+' · '+(trade?t.side+' '+t.level:'No trade')),el('b',trade?signed(p):'',p>=0?'up':'dn'));
+  d.append(top,el('div',trade?t.entry+' → '+t.exit+' · '+t.lots+' lot · '+t.exec+' · capital '+money(cap):t.reason,'mut'));
+  if(b.length)d.append(el('div','Rule break: '+b.join(', '),'dn'));
+  if(t.note)d.append(el('div',t.note));
+  const e=el('button','Edit'),x=el('button',confirmId===t.id?'Pakka delete?':'Delete');
+  e.onclick=()=>{reset();editId=t.id;chargesTouched=true;setKind(t.kind);for(const k of['date','side','level','exec','entry','exit','sl','lots','charges','mins','reason','note'])$(k).value=t[k];$('nextexp').checked=t.nextexp;$('ftitle').textContent='Entry edit';preview();show('entry')};
+  x.onclick=async()=>{if(confirmId!==t.id){confirmId=t.id;render();return}confirmId=null;try{await remove(t.id);if(editId===t.id)reset()}catch{x.textContent='Delete hoyni, abar tap koro'}};
+  d.append(e,x);return d;
+}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch{throw new Error('storage')}}
+async function put(r){
+  const {id,...data}=r;
+  if(db)await db.doc('trades/'+id).set(data);
+  const old=items;items=[...items.filter(x=>x.id!==id),r];
+  if(!db){try{local()}catch(e){items=old;throw e}}
+  render();
+}
+async function remove(id){
+  if(db)await db.doc('trades/'+id).delete();
+  items=items.filter(x=>x.id!==id);if(!db)local();render();
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();if(busy||!ready)return;
+  const t=read(),m=$('msg');
+  if(kind==='trade'&&($('entry').value===''||$('exit').value===''||!(t.entry>0)||!(t.lots>=1))){m.textContent='Entry premium, exit premium ar lot likho.';return}
+  const old=items.find(x=>x.id===editId);
+  t.id=editId||t.date+'-'+Date.now().toString(36);t.created=old?old.created:Date.now();
+  busy=true;$('save').disabled=true;m.textContent='Save hochhe…';
+  try{await put(t);reset();m.textContent='Save hoyeche.'}catch{m.textContent='Save hoyni. Internet check kore abar tap koro.'}
+  busy=false;$('save').disabled=false;
+};
+$('form').oninput=e=>{if(e.target.id==='charges')chargesTouched=true;if(e.target.id==='lots'&&!chargesTouched)$('charges').value=60*(+$('lots').value||1);preview()};
+$('tTrade').onclick=()=>setKind('trade');$('tSkip').onclick=()=>setKind('skip');$('clear').onclick=reset;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('copy').onclick=async()=>{
+  const a=analyse();
+  const text='Amar 5K to 1L Nifty tracker report. Performance ar discipline review koro.\nCapital: '+money(a.length?a[a.length-1].cap:START)+'\n'+a.map(({t,p,b})=>t.date+' | '+(t.kind==='trade'?[t.side,t.level,t.exec,t.entry+'->'+t.exit,t.lots+' lot','SL '+t.sl,t.mins+' min','net '+Math.round(p),b.length?'BREAK: '+b.join(', '):'clean'].join(' | '):'No trade: '+t.reason)+(t.note?' | '+t.note:'')).join('\n');
+  try{await navigator.clipboard.writeText(text);$('copy').textContent='Copy hoyeche'}catch{$('report').hidden=false;$('report').value=text;$('report').select()}
+};
+$('backup').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'}));a.download='tracker-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;const old=items;try{const d=JSON.parse(await f.text());
+  if(!Array.isArray(d)||!d.every(x=>x&&x.id&&typeof x.date==='string'&&['trade','skip'].includes(x.kind)))throw 0;
+  const m=new Map(items.map(x=>[x.id,x]));d.forEach(x=>m.set(x.id,x));items=[...m.values()];local();render();$('bmsg').textContent=d.length+' ta entry ferot eseche.'}
+  catch{items=old;$('bmsg').textContent='Ei file ta thik backup file noy.'}e.target.value=''};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+navigator.storage?.persist?.();
+const warn=s=>{$('status').textContent=s;$('status').hidden=!s};
+function fallback(){
+  db=null;try{items=JSON.parse(localStorage.getItem(KEY))||[]}catch{items=[]}
+  ready=true;warn('');render();
+}
+reset();render();
+(async()=>{
+  const d=window.claude?.use?await window.claude.use('db'):null;
+  if(!d)return fallback();
+  db=d;
+  const timer=setTimeout(()=>warn('Data load hote deri hochhe. Internet check koro.'),10000);
+  db.collection('trades').onSnapshot(s=>{clearTimeout(timer);items=s.docs.map(x=>({...x.data(),id:x.id}));ready=true;warn('');render()},
+    ()=>{clearTimeout(timer);ready=false;$('save').disabled=true;warn('Data load hoyni. Page ta abar kholo.')});
+})();
+</script>
+</body></html>
