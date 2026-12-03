@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2e7d32">
+  <meta name="theme-color" id="metaThemeColor" content="#0d0f12">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SYT Goal Tracker">
   <title>SYT Goal Tracker — ₹5K to ₹1L Nifty Discipline</title>
   <link rel="manifest" href="manifest.json">
@@ -16,45 +16,50 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f3f7f4;
+      --bg: #f4f6f8;
       --surface: #ffffff;
-      --surface-2: #edf3ee;
-      --fg: #132217;
-      --muted: #5a6d5f;
-      --border: #d5e2d8;
-      --brand: #2e7d32;
-      --brand-dark: #1f5e23;
-      --brand-soft: #e6f4ea;
+      --surface-2: #eef1f5;
+      --fg: #111827;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --brand: #16a34a;
+      --brand-dark: #15803d;
+      --brand-soft: #dcfce7;
       --on-brand: #ffffff;
-      --up: #137333;
-      --up-bg: #e6f4ea;
-      --dn: #c5221f;
-      --dn-bg: #fce8e6;
-      --warn: #9a5b00;
-      --warn-bg: #fef7e0;
-      --shadow: 0 2px 10px rgba(19, 34, 23, 0.05);
+      --up: #16a34a;
+      --up-bg: #dcfce7;
+      --dn: #dc2626;
+      --dn-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --hero-bg: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+      --hero-border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
       --radius: 14px;
     }
     :root[data-theme="dark"] {
-      --bg: #0f1511;
-      --surface: #17211a;
-      --surface-2: #1f2d23;
-      --fg: #edf3ee;
-      --muted: #93a799;
-      --border: #2b3d30;
-      --brand: #43a047;
-      --brand-dark: #2e7d32;
-      --brand-soft: #1b3421;
-      --on-brand: #07190a;
-      --up: #52d681;
-      --up-bg: #173321;
-      --dn: #ff7b72;
-      --dn-bg: #3b1c1c;
-      --warn: #ffd166;
-      --warn-bg: #362a10;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --bg: #0b0d10;
+      --surface: #14171c;
+      --surface-2: #1c2028;
+      --fg: #f3f4f6;
+      --muted: #8b949e;
+      --border: #262b34;
+      --brand: #22c55e;
+      --brand-dark: #16a34a;
+      --brand-soft: rgba(34, 197, 94, 0.14);
+      --on-brand: #052e16;
+      --up: #22c55e;
+      --up-bg: rgba(34, 197, 94, 0.14);
+      --dn: #ef4444;
+      --dn-bg: rgba(239, 68, 68, 0.15);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --hero-bg: linear-gradient(145deg, #181c23 0%, #11141a 100%);
+      --hero-border: #2a303b;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
       color-scheme: dark;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
     body {
@@ -64,7 +69,8 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 14px;
       line-height: 1.45;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(92px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+      padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(94px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     main {
       max-width: 540px;
@@ -72,6 +78,64 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    /* Animations */
+    @keyframes tabSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-pane {
+      animation: tabSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tap {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      user-select: none;
+    }
+    .tap:active {
+      transform: scale(0.955);
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: currentColor;
+      opacity: 0.16;
+      pointer-events: none;
+      animation: rippleAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(2.8); opacity: 0; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
+      background: #181c23;
+      color: #f9fafb;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Top App Bar */
@@ -90,7 +154,7 @@
     .brand img {
       width: 36px;
       height: 36px;
-      border-radius: 9px;
+      border-radius: 10px;
       box-shadow: var(--shadow);
       object-fit: cover;
     }
@@ -123,7 +187,6 @@
       padding: 0;
       font-size: 15px;
     }
-    .icon-btn:active { transform: scale(0.96); }
 
     /* Cards */
     .card {
@@ -134,26 +197,43 @@
       box-shadow: var(--shadow);
     }
     .hero {
-      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
-      color: #ffffff;
-      border: none;
+      background: var(--hero-bg);
+      color: #f9fafb;
+      border: 1px solid var(--hero-border);
       position: relative;
       overflow: hidden;
     }
-    .hero .muted-hero { color: rgba(255, 255, 255, 0.8); font-size: 12px; font-weight: 500; }
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero.in-loss::after {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.18) 0%, transparent 70%);
+    }
+    .hero .muted-hero { color: #9ca3af; font-size: 12px; font-weight: 500; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; position: relative; z-index: 1; }
     .hero-cap {
       font-size: 34px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      margin: 4px 0 2px;
+      margin: 4px 0 3px;
       font-variant-numeric: tabular-nums;
-    }
-    .lot-pill {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
+    }
+    .hero-pnl-up { color: #4ade80; font-weight: 700; }
+    .hero-pnl-dn { color: #f87171; font-weight: 700; }
+    .lot-pill {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #4ade80;
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
@@ -165,23 +245,27 @@
       grid-template-columns: repeat(12, 1fr);
       gap: 4px;
       align-items: end;
-      height: 38px;
+      height: 36px;
       margin: 12px 0 6px;
+      position: relative;
+      z-index: 1;
     }
     .rungs i {
       display: block;
       border-radius: 3px;
-      background: rgba(255, 255, 255, 0.22);
-      transition: background 0.25s;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.3s ease, transform 0.25s ease;
     }
-    .rungs i.on { background: #ffffff; }
+    .rungs i.on { background: #22c55e; }
     .hero-foot {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.85);
+      color: #9ca3af;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 1;
     }
 
     /* Typography & helpers */
@@ -222,8 +306,8 @@
     }
     .seg button.active {
       background: var(--surface);
-      color: var(--brand);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      color: var(--fg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
     }
     label {
       display: block;
@@ -242,10 +326,11 @@
       background: var(--bg);
       color: var(--fg);
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
     }
     .check-row {
       display: flex;
@@ -262,12 +347,55 @@
     }
     .check-row input { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); }
 
+    /* Live SL / Target Reference Bar */
+    .ref-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .ref-pill {
+      flex: 1;
+      min-width: 110px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .ref-pill.sl { background: var(--dn-bg); color: var(--dn); }
+    .ref-pill.tgt { background: var(--up-bg); color: var(--up); }
+
+    /* Time-Stop Live Timer */
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .timer-clock {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .timer-clock.warn { color: var(--warn); }
+    .timer-clock.over { color: var(--dn); }
+
     /* Preview & Alert boxes */
     .preview-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 10px;
       background: var(--surface-2);
       border-radius: 10px;
@@ -308,7 +436,6 @@
       border-color: var(--brand);
       color: var(--on-brand);
     }
-    .btn.pri:active { background: var(--brand-dark); }
     .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn.full { width: 100%; }
 
@@ -355,7 +482,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -414,17 +541,19 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      padding: 8px 10px;
-      border-radius: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
       background: var(--surface-2);
       cursor: pointer;
       font-size: 13px;
+      transition: transform 0.14s ease, opacity 0.2s ease;
     }
+    .chk-item:active { transform: scale(0.98); }
     .chk-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--brand); flex-shrink: 0; }
-    .chk-item.done { opacity: 0.65; text-decoration: line-through; }
+    .chk-item.done { opacity: 0.55; text-decoration: line-through; }
 
     /* SVG Chart */
-    .chart-box svg { width: 100%; height: 150px; display: block; }
+    .chart-box svg { width: 100%; height: 160px; display: block; }
 
     /* Bottom Navigation */
     nav {
@@ -447,25 +576,29 @@
       font-size: 11px;
       font-weight: 600;
       padding: 6px 2px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       cursor: pointer;
     }
-    nav button svg { width: 20px; height: 20px; }
+    nav button svg { width: 20px; height: 20px; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
     nav button.active { color: var(--brand); }
+    nav button.active svg { transform: translateY(-2px) scale(1.08); }
 
     /* Settings Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 50;
+      animation: tabSlideIn 0.18s ease;
     }
     .modal {
       width: 100%;
@@ -474,7 +607,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
     }
   </style>
 </head>
@@ -490,13 +623,13 @@
       </div>
     </div>
     <div class="icon-actions">
-      <button type="button" class="icon-btn" id="btnSettings" title="Plan Parameters" aria-label="Settings">⚙️</button>
-      <button type="button" class="icon-btn" id="btnTheme" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌙</button>
+      <button type="button" class="icon-btn tap" id="btnSettings" title="Plan Parameters" aria-label="Settings">⚙️</button>
+      <button type="button" class="icon-btn tap" id="btnTheme" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌙</button>
     </div>
   </header>
 
   <!-- Hero Capital Card -->
-  <section class="card hero" aria-label="Capital Progress">
+  <section class="card hero" id="heroCard" aria-label="Capital Progress">
     <div class="hero-top">
       <div>
         <div class="muted-hero">Current Capital</div>
@@ -514,7 +647,19 @@
   </section>
 
   <!-- TAB 1: ENTRY -->
-  <section id="tab-entry">
+  <section id="tab-entry" class="tab-pane">
+    <!-- Live 40-Min Time-Stop Timer -->
+    <div class="timer-bar">
+      <div>
+        <div class="mut" style="font-weight:600">Live Time-Stop Timer (30–40m)</div>
+        <div class="timer-clock" id="timerClock">00:00</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn sm pri tap" id="btnTimerToggle">Start</button>
+        <button type="button" class="btn sm tap" id="btnTimerReset">Reset</button>
+      </div>
+    </div>
+
     <form class="card" id="tradeForm">
       <h2>
         <span id="formTitle">Log Today's Session</span>
@@ -522,8 +667,8 @@
       </h2>
 
       <div class="seg">
-        <button type="button" id="segTrade" class="active">Taken Trade</button>
-        <button type="button" id="segSkip">No Trade Day</button>
+        <button type="button" id="segTrade" class="tap active">Taken Trade</button>
+        <button type="button" id="segSkip" class="tap">No Trade Day</button>
       </div>
 
       <div class="two">
@@ -587,6 +732,15 @@
             <label for="fExit">Exit Premium (₹)</label>
             <input type="number" id="fExit" step="0.05" min="0" inputmode="decimal" placeholder="82.00">
           </div>
+        </div>
+
+        <!-- Auto SL & Target Helper -->
+        <div class="ref-bar" id="refBar" hidden>
+          <div class="ref-pill sl"><span>Max SL (-8)</span><b id="refSl">₹0</b></div>
+          <div class="ref-pill tgt"><span>1:2 Target (+15)</span><b id="refTgt">₹0</b></div>
+        </div>
+
+        <div class="two">
           <div>
             <label for="fSl">Planned SL (Pts)</label>
             <input type="number" id="fSl" step="0.5" min="0" inputmode="decimal" placeholder="7.5">
@@ -632,22 +786,26 @@
       <textarea id="fNote" rows="2" maxlength="500" placeholder="What did you notice on the 1m reclaim? Any emotion to note?"></textarea>
 
       <div id="ruleBox" class="alert warn" hidden></div>
-      <div id="formMsg" class="mut" role="status" style="margin-top:8px;font-weight:600"></div>
 
-      <div class="two" style="margin-top:10px">
-        <button type="submit" class="btn pri" id="btnSave">Save Entry</button>
-        <button type="button" class="btn" id="btnReset">Clear</button>
+      <div class="two" style="margin-top:12px">
+        <button type="submit" class="btn pri tap" id="btnSave">Save Entry</button>
+        <button type="button" class="btn tap" id="btnReset">Clear</button>
       </div>
     </form>
   </section>
 
   <!-- TAB 2: DASHBOARD -->
-  <section id="tab-stats" hidden>
+  <section id="tab-stats" class="tab-pane" hidden>
     <div class="kpi-grid" id="kpiGrid"></div>
 
     <div class="card" style="margin-top:12px">
       <h2><span>Equity Curve</span><span class="mut" id="curveRange"></span></h2>
       <div class="chart-box" id="curveBox"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>Level Performance (#PDH / #PDL / #PDC)</h2>
+      <div class="tbl-wrap" id="levelSummary"></div>
     </div>
 
     <div class="card" style="margin-top:12px">
@@ -658,35 +816,34 @@
     <div class="card" style="margin-top:12px">
       <h2>AI Review &amp; Data Export</h2>
       <div class="mut" style="margin-bottom:10px">Copy your structured Save Your Trade report to paste into Gemini/Claude, or export CSV/JSON backup.</div>
-      <button type="button" class="btn pri full" id="btnCopyReport">Copy AI Review Report</button>
+      <button type="button" class="btn pri full tap" id="btnCopyReport">Copy AI Review Report</button>
       <textarea id="reportFallback" rows="6" hidden readonly style="margin-top:8px;font-size:12px"></textarea>
       <div class="two" style="margin-top:8px">
-        <button type="button" class="btn" id="btnCsv">Export CSV</button>
-        <button type="button" class="btn" id="btnBackup">JSON Backup</button>
+        <button type="button" class="btn tap" id="btnCsv">Export CSV</button>
+        <button type="button" class="btn tap" id="btnBackup">JSON Backup</button>
       </div>
       <label for="fRestore" style="margin-top:10px">Restore from JSON Backup</label>
       <input type="file" id="fRestore" accept=".json,application/json">
-      <div class="mut" id="backupMsg" role="status" style="margin-top:6px;font-weight:600"></div>
     </div>
   </section>
 
   <!-- TAB 3: HISTORY -->
-  <section id="tab-history" hidden>
+  <section id="tab-history" class="tab-pane" hidden>
     <div class="card">
       <h2><span>Trade &amp; Discipline Log</span><span class="mut" id="histCount">0 entries</span></h2>
       <div class="chips" id="filterChips">
-        <button type="button" class="chip active" data-f="all">All</button>
-        <button type="button" class="chip" data-f="win">Wins</button>
-        <button type="button" class="chip" data-f="loss">Losses</button>
-        <button type="button" class="chip" data-f="skip">Skipped</button>
-        <button type="button" class="chip" data-f="break">Rule Breaks</button>
+        <button type="button" class="chip tap active" data-f="all">All</button>
+        <button type="button" class="chip tap" data-f="win">Wins</button>
+        <button type="button" class="chip tap" data-f="loss">Losses</button>
+        <button type="button" class="chip tap" data-f="skip">Skipped</button>
+        <button type="button" class="chip tap" data-f="break">Rule Breaks</button>
       </div>
       <div id="historyList"></div>
     </div>
   </section>
 
   <!-- TAB 4: PLAN -->
-  <section id="tab-plan" hidden>
+  <section id="tab-plan" class="tab-pane" hidden>
     <div class="card">
       <h2><span>Pre-Market 9:15 AM Checklist</span><span class="mut" id="chkProgress">0/6</span></h2>
       <div class="checklist" id="checklistBox"></div>
@@ -713,19 +870,19 @@
 
 <!-- Bottom Navigation -->
 <nav aria-label="Main Navigation">
-  <button type="button" data-tab="entry" class="active">
+  <button type="button" data-tab="entry" class="tap active">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
     Entry
   </button>
-  <button type="button" data-tab="stats">
+  <button type="button" data-tab="stats" class="tap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
     Dashboard
   </button>
-  <button type="button" data-tab="history">
+  <button type="button" data-tab="history" class="tap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
     History
   </button>
-  <button type="button" data-tab="plan">
+  <button type="button" data-tab="plan" class="tap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
     Plan
   </button>
@@ -734,7 +891,7 @@
 <!-- Settings Modal -->
 <div class="modal-bg" id="settingsModal" hidden>
   <div class="modal">
-    <h2><span>Plan Parameters</span><button type="button" class="btn sm" id="btnCloseSettings">Close</button></h2>
+    <h2><span>Plan Parameters</span><button type="button" class="btn sm tap" id="btnCloseSettings">Close</button></h2>
     <div class="two">
       <div><label for="sStart">Starting Capital (₹)</label><input type="number" id="sStart" min="1000" step="500"></div>
       <div><label for="sGoal">Target Capital (₹)</label><input type="number" id="sGoal" min="5000" step="5000"></div>
@@ -744,11 +901,14 @@
       <div><label for="sTimeStop">Time Stop (Mins)</label><input type="number" id="sTimeStop" min="5" step="5"></div>
     </div>
     <div class="two" style="margin-top:14px">
-      <button type="button" class="btn pri" id="btnSaveSettings">Save Parameters</button>
-      <button type="button" class="btn" id="btnDefaultSettings">Reset Defaults</button>
+      <button type="button" class="btn pri tap" id="btnSaveSettings">Save Parameters</button>
+      <button type="button" class="btn tap" id="btnDefaultSettings">Reset Defaults</button>
     </div>
   </div>
 </div>
+
+<!-- Floating Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -790,21 +950,25 @@ const CHECKLIST_ITEMS = [
   'Accepted Max 1 Trade Today & strict 7–8 pt SL (~₹450–₹500/lot)'
 ];
 
-let settings = loadJSON(SETTINGS_KEY, DEFAULT_SETTINGS);
-let entries = loadJSON(STORAGE_KEY, []);
+let settings = loadSettings();
+let entries = loadEntries();
 let mode = 'trade';
 let editId = null;
 let confirmDeleteId = null;
 let activeFilter = 'all';
 let chargesManuallyEdited = false;
+let toastTimer = null;
 
-function loadJSON(key, fallback) {
+// Live Time-Stop Timer state
+let timerInterval = null;
+let timerStartedAt = null;
+let timerElapsedMs = 0;
+
+function loadSettings() {
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? { ...fallback, ...JSON.parse(raw) } : (Array.isArray(fallback) ? [] : { ...fallback });
-  } catch {
-    return Array.isArray(fallback) ? [] : { ...fallback };
-  }
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+  } catch { return { ...DEFAULT_SETTINGS }; }
 }
 function loadEntries() {
   try {
@@ -813,7 +977,6 @@ function loadEntries() {
     return Array.isArray(parsed) ? parsed : [];
   } catch { return []; }
 }
-entries = loadEntries();
 
 const money = (n) => (n < 0 ? '-' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
 const signedMoney = (n) => (n > 0 ? '+' : '') + money(n);
@@ -822,6 +985,72 @@ const todayStr = () => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 const isTuesday = (s) => s ? new Date(s + 'T00:00:00Z').getUTCDay() === 2 : false;
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Tap Ripple & Subtle Haptics
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.tap');
+  if (!el) return;
+  if (navigator.vibrate) navigator.vibrate(8);
+  const rect = el.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const span = document.createElement('span');
+  span.className = 'ripple';
+  span.style.width = span.style.height = size + 'px';
+  span.style.left = (e.clientX - rect.left - size / 2) + 'px';
+  span.style.top = (e.clientY - rect.top - size / 2) + 'px';
+  el.appendChild(span);
+  setTimeout(() => span.remove(), 500);
+});
+
+// Live Time-Stop Timer Logic
+function formatClock(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+}
+function tickTimer() {
+  const ms = timerElapsedMs + (timerStartedAt ? Date.now() - timerStartedAt : 0);
+  const mins = ms / 60000;
+  const clk = $('timerClock');
+  clk.textContent = formatClock(ms);
+  clk.className = 'timer-clock' + (mins >= settings.timeStopMins ? ' over' : (mins >= 30 ? ' warn' : ''));
+}
+$('btnTimerToggle').onclick = () => {
+  if (timerStartedAt) {
+    timerElapsedMs += Date.now() - timerStartedAt;
+    timerStartedAt = null;
+    clearInterval(timerInterval);
+    $('btnTimerToggle').textContent = 'Resume';
+    const mins = Math.max(1, Math.round(timerElapsedMs / 60000));
+    if (mode === 'trade' && !$('fMins').value) $('fMins').value = mins;
+    showToast('Timer paused (' + mins + 'm)');
+  } else {
+    timerStartedAt = Date.now();
+    timerInterval = setInterval(tickTimer, 500);
+    $('btnTimerToggle').textContent = 'Pause';
+    showToast('Time-stop timer started');
+  }
+  tickTimer();
+};
+$('btnTimerReset').onclick = () => {
+  clearInterval(timerInterval);
+  timerStartedAt = null;
+  timerElapsedMs = 0;
+  $('btnTimerToggle').textContent = 'Start';
+  tickTimer();
+};
 
 function allowedLots(cap) {
   if (cap >= 76663) return 14;
@@ -915,6 +1144,17 @@ function updatePreview() {
   const tue = isTuesday(t.date);
   $('tueWrap').hidden = !(mode === 'trade' && tue);
 
+  // Auto SL & 1:2 Target helper when Entry Premium is typed
+  if (mode === 'trade' && t.entry > 0) {
+    const slPrice = Math.max(0.05, t.entry - settings.maxSlPts);
+    const tgtPrice = t.entry + 15;
+    $('refBar').hidden = false;
+    $('refSl').textContent = '₹' + slPrice.toFixed(2);
+    $('refTgt').textContent = '₹' + tgtPrice.toFixed(2);
+  } else {
+    $('refBar').hidden = true;
+  }
+
   const hasPrices = mode === 'trade' && $('fEntry').value !== '' && $('fExit').value !== '';
   if (hasPrices) {
     const m = calcMetrics(t);
@@ -952,10 +1192,6 @@ function updatePreview() {
   box.innerHTML = lines.map((l) => '<div>' + escapeHtml(l) + '</div>').join('');
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
 function setMode(m) {
   mode = m;
   $('segTrade').classList.toggle('active', m === 'trade');
@@ -979,7 +1215,6 @@ function resetForm() {
   $('fCharges').value = recLots * settings.chargesPerLot;
   $('formTitle').textContent = "Log Today's Session";
   $('btnSave').textContent = 'Save Entry';
-  $('formMsg').textContent = '';
   setMode('trade');
 }
 
@@ -995,8 +1230,10 @@ function render() {
   const recLots = allowedLots(curCap);
 
   // Hero
+  $('heroCard').classList.toggle('in-loss', netTotal < 0);
   $('heroCap').textContent = money(curCap);
-  $('heroSub').textContent = 'Net P&L ' + signedMoney(netTotal) + ' · ' + pctGoal.toFixed(1) + '% of ' + money(settings.goalCapital);
+  const pnlSpan = '<span class="' + (netTotal >= 0 ? 'hero-pnl-up' : 'hero-pnl-dn') + '">' + signedMoney(netTotal) + '</span>';
+  $('heroSub').innerHTML = 'Net P&amp;L ' + pnlSpan + ' · ' + pctGoal.toFixed(1) + '% of ' + money(settings.goalCapital);
   $('heroLots').textContent = 'Allowed: ' + recLots + ' Lot' + (recLots > 1 ? 's' : '');
   $('lotQtyHint').textContent = '1 Lot = ' + settings.lotSize + ' Qty';
   $('footStart').textContent = money(settings.startCapital);
@@ -1027,51 +1264,109 @@ function render() {
   const skipped = analysed.length - trades.length;
   const ruleBreaks = trades.filter((x) => x.breaks.length > 0).length;
 
+  // Clean Streak & Max Drawdown
+  let cleanStreak = 0;
+  for (let i = analysed.length - 1; i >= 0; i--) {
+    if (analysed[i].breaks.length === 0) cleanStreak++;
+    else break;
+  }
+  let peak = settings.startCapital, maxDD = 0;
+  trades.forEach((x) => {
+    if (x.cap > peak) peak = x.cap;
+    const dd = peak - x.cap;
+    if (dd > maxDD) maxDD = dd;
+  });
+
   const kpis = [
     ['Trades Taken', trades.length, ''],
-    ['Win Rate', winRate, wins.length >= losses.length && trades.length ? 'up' : ''],
+    ['Win Rate', winRate, wins.length >= losses.length && trades.length ? 'up' : (trades.length ? 'dn' : '')],
     ['Discipline Score', discScore, analysed.length && disciplinedCount === analysed.length ? 'up' : ''],
+    ['Clean Streak', cleanStreak + ' session' + (cleanStreak === 1 ? '' : 's'), cleanStreak > 0 ? 'up' : ''],
     ['Profit Factor', pf, ''],
-    ['Avg Win (Net)', avgWin, 'up'],
-    ['Avg Loss (Net)', avgLoss, 'dn'],
-    ['40-Trade Test', Math.min(trades.length, 40) + ' / 40', ''],
-    ['Skipped / Breaks', skipped + ' skip · ' + ruleBreaks + ' brk', ruleBreaks > 0 ? 'dn' : '']
+    ['Max Drawdown', maxDD > 0 ? '-' + money(maxDD) : '₹0', maxDD > 0 ? 'dn' : ''],
+    ['Avg Win / Loss', avgWin + ' / ' + avgLoss, ''],
+    ['40-Trade Test', Math.min(trades.length, 40) + ' / 40 · ' + skipped + ' skip', ruleBreaks > 0 ? 'dn' : '']
   ];
   $('kpiGrid').innerHTML = kpis.map(([lbl, val, cls]) =>
-    '<div class="kpi"><span>' + lbl + '</span><b class="' + cls + '">' + val + '</b></div>'
+    '<div class="kpi"><span>' + lbl + '</span><b class="' + cls + '" style="font-size:' + (String(val).length > 12 ? '14px' : '18px') + '">' + val + '</b></div>'
   ).join('');
 
-  // Equity Curve SVG
+  // Dynamic Green/Red Split Equity Curve SVG
   if (trades.length > 0) {
     const pts = [settings.startCapital, ...trades.map((x) => x.cap)];
     const lo = Math.min(...pts);
     const hi = Math.max(...pts);
-    const pad = Math.max(200, (hi - lo) * 0.12);
-    const yMin = lo - pad, yMax = hi + pad;
-    const toX = (i) => (i / Math.max(1, pts.length - 1)) * 300;
-    const toY = (v) => 135 - ((v - yMin) / (yMax - yMin)) * 120;
+    const span = Math.max(300, hi - lo);
+    const pad = span * 0.14;
+    const yMin = lo - pad;
+    const yMax = hi + pad;
+    const W = 300, H = 160, TOP = 14, BOT = 144;
+    const toX = (i) => (i / Math.max(1, pts.length - 1)) * W;
+    const toY = (v) => BOT - ((v - yMin) / (yMax - yMin)) * (BOT - TOP);
+
+    const baseY = toY(settings.startCapital);
+    const clampedBase = Math.max(TOP, Math.min(BOT, baseY));
     const poly = pts.map((v, i) => toX(i).toFixed(1) + ',' + toY(v).toFixed(1)).join(' ');
-    const area = '0,145 ' + poly + ' 300,145';
-    const baseY = toY(settings.startCapital).toFixed(1);
+    const areaPath = `M 0,${clampedBase.toFixed(1)} ` + pts.map((v, i) => `L ${toX(i).toFixed(1)},${toY(v).toFixed(1)}`).join(' ') + ` L ${W},${clampedBase.toFixed(1)} Z`;
+    const lastVal = pts[pts.length - 1];
     const lastX = toX(pts.length - 1).toFixed(1);
-    const lastY = toY(pts[pts.length - 1]).toFixed(1);
+    const lastY = toY(lastVal).toFixed(1);
+    const isNetLoss = lastVal < settings.startCapital;
+    const dotColor = isNetLoss ? 'var(--dn)' : 'var(--up)';
+
     $('curveRange').textContent = 'Low ' + money(lo) + ' · High ' + money(hi);
     $('curveBox').innerHTML = `
-      <svg viewBox="0 0 300 150" preserveAspectRatio="none" role="img" aria-label="Equity curve">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Equity curve">
         <defs>
-          <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="var(--brand)" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="var(--brand)" stop-opacity="0"/>
+          <clipPath id="clipAbove">
+            <rect x="0" y="0" width="${W}" height="${clampedBase.toFixed(1)}"/>
+          </clipPath>
+          <clipPath id="clipBelow">
+            <rect x="0" y="${clampedBase.toFixed(1)}" width="${W}" height="${(H - clampedBase).toFixed(1)}"/>
+          </clipPath>
+          <linearGradient id="gradUp" x1="0" y1="${TOP}" x2="0" y2="${clampedBase.toFixed(1)}" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#22c55e" stop-opacity="0.03"/>
+          </linearGradient>
+          <linearGradient id="gradDn" x1="0" y1="${clampedBase.toFixed(1)}" x2="0" y2="${BOT}" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#ef4444" stop-opacity="0.32"/>
           </linearGradient>
         </defs>
-        <line x1="0" y1="${baseY}" x2="300" y2="${baseY}" stroke="var(--border)" stroke-dasharray="4 4" stroke-width="1"/>
-        <polygon points="${area}" fill="url(#cg)"/>
-        <polyline fill="none" stroke="var(--brand)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${poly}"/>
-        <circle cx="${lastX}" cy="${lastY}" r="4" fill="var(--brand)"/>
-      </svg>`;
+        <line x1="0" y1="${clampedBase.toFixed(1)}" x2="${W}" y2="${clampedBase.toFixed(1)}" stroke="var(--muted)" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1"/>
+        <path d="${areaPath}" fill="url(#gradUp)" clip-path="url(#clipAbove)"/>
+        <path d="${areaPath}" fill="url(#gradDn)" clip-path="url(#clipBelow)"/>
+        <polyline fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${poly}" clip-path="url(#clipAbove)"/>
+        <polyline fill="none" stroke="var(--dn)" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${poly}" clip-path="url(#clipBelow)"/>
+        <circle cx="${lastX}" cy="${lastY}" r="4.2" fill="${dotColor}" stroke="var(--surface)" stroke-width="1.5"/>
+      </svg>
+      <div class="row mut" style="margin-top:4px;font-size:11px">
+        <span>Dashed line = Base (${money(settings.startCapital)})</span>
+        <span class="${isNetLoss ? 'dn' : 'up'}" style="font-weight:700">${isNetLoss ? 'Below Base (Drawdown)' : 'Above Base (Profit)'}</span>
+      </div>`;
   } else {
     $('curveRange').textContent = '';
-    $('curveBox').innerHTML = '<div class="mut">Log your first trade to see your live equity curve.</div>';
+    $('curveBox').innerHTML = '<div class="mut">Log your first trade to see your live green/red equity curve.</div>';
+  }
+
+  // Level Performance Breakdown (#PDH, #PDL, #PDC, #LastUTurn)
+  const byLevel = {};
+  trades.forEach((x) => {
+    const k = x.t.level || 'Other';
+    const o = byLevel[k] || (byLevel[k] = { n: 0, w: 0, net: 0 });
+    o.n++;
+    if (x.net > 0) o.w++;
+    o.net += x.net;
+  });
+  const lKeys = Object.keys(byLevel).sort((a, b) => byLevel[b].net - byLevel[a].net);
+  if (lKeys.length) {
+    $('levelSummary').innerHTML = '<table><thead><tr><th>Level</th><th>Trades</th><th>Win %</th><th>Net P&amp;L</th></tr></thead><tbody>' +
+      lKeys.map((k) => {
+        const o = byLevel[k];
+        return '<tr><td><b>' + escapeHtml(k) + '</b></td><td>' + o.n + '</td><td>' + Math.round((o.w / o.n) * 100) + '%</td><td class="' + (o.net >= 0 ? 'up' : 'dn') + '"><b>' + signedMoney(o.net) + '</b></td></tr>';
+      }).join('') + '</tbody></table>';
+  } else {
+    $('levelSummary').innerHTML = '<div class="mut">Log trades to see which S&amp;R zone performs best for you.</div>';
   }
 
   // Monthly Summary
@@ -1148,13 +1443,13 @@ function render() {
       act.className = 'entry-actions';
       const btnE = document.createElement('button');
       btnE.type = 'button';
-      btnE.className = 'btn sm';
+      btnE.className = 'btn sm tap';
       btnE.textContent = 'Edit';
       btnE.onclick = () => startEdit(t);
 
       const btnD = document.createElement('button');
       btnD.type = 'button';
-      btnD.className = 'btn sm';
+      btnD.className = 'btn sm tap';
       btnD.textContent = confirmDeleteId === t.id ? 'Confirm Delete?' : 'Delete';
       if (confirmDeleteId === t.id) { btnD.style.color = 'var(--dn)'; btnD.style.borderColor = 'var(--dn)'; }
       btnD.onclick = () => {
@@ -1164,6 +1459,7 @@ function render() {
         persist();
         if (editId === t.id) resetForm();
         render();
+        showToast('Entry deleted');
       };
       act.append(btnE, btnD);
       div.append(act);
@@ -1227,6 +1523,7 @@ function renderChecklist() {
     cb.onchange = () => {
       const next = cb.checked ? [...new Set([...state.checked, idx])] : state.checked.filter((i) => i !== idx);
       localStorage.setItem(CHECKLIST_KEY, JSON.stringify({ date: today, checked: next }));
+      if (next.length === CHECKLIST_ITEMS.length) showToast('Pre-market checklist complete!');
       renderChecklist();
     };
     const span = document.createElement('span');
@@ -1238,7 +1535,13 @@ function renderChecklist() {
 
 function switchTab(name) {
   ['entry', 'stats', 'history', 'plan'].forEach((t) => {
-    $('tab-' + t).hidden = t !== name;
+    const sec = $('tab-' + t);
+    sec.hidden = t !== name;
+    if (t === name) {
+      sec.classList.remove('tab-pane');
+      void sec.offsetWidth;
+      sec.classList.add('tab-pane');
+    }
   });
   document.querySelectorAll('nav button').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === name);
@@ -1249,7 +1552,7 @@ function switchTab(name) {
 // Events
 $('segTrade').onclick = () => setMode('trade');
 $('segSkip').onclick = () => setMode('skip');
-$('btnReset').onclick = resetForm;
+$('btnReset').onclick = () => { resetForm(); showToast('Form cleared'); };
 
 $('fDate').onchange = () => {
   if (isTuesday($('fDate').value)) $('fDayType').value = 'Tuesday Expiry';
@@ -1260,7 +1563,7 @@ $('fDate').onchange = () => {
 $('tradeForm').oninput = (e) => {
   if (e.target.id === 'fCharges') chargesManuallyEdited = true;
   if (e.target.id === 'fLots' && !chargesManuallyEdited) {
-    $('fCharges').value = (parseInt($('fLots').value, 10) || 1) * settings.chargesPerLot;
+    $('fLots').value && ($('fCharges').value = (parseInt($('fLots').value, 10) || 1) * settings.chargesPerLot);
   }
   updatePreview();
 };
@@ -1268,10 +1571,10 @@ $('tradeForm').oninput = (e) => {
 $('tradeForm').onsubmit = (e) => {
   e.preventDefault();
   const t = readForm();
-  if (!t.date) { $('formMsg').textContent = 'Please select a date.'; return; }
+  if (!t.date) { showToast('Please select a date'); return; }
   if (mode === 'trade') {
     if ($('fEntry').value === '' || $('fExit').value === '' || !(t.entry > 0) || !(t.lots >= 1)) {
-      $('formMsg').textContent = 'Please enter valid Entry Premium, Exit Premium, and Lots.';
+      showToast('Enter Entry Premium, Exit Premium & Lots');
       return;
     }
   }
@@ -1283,7 +1586,7 @@ $('tradeForm').onsubmit = (e) => {
   const wasEdit = !!editId;
   resetForm();
   render();
-  $('formMsg').textContent = wasEdit ? 'Entry updated successfully.' : 'Session saved to SYT Goal Tracker.';
+  showToast(wasEdit ? 'Entry updated!' : 'Session saved!');
 };
 
 document.querySelectorAll('nav button').forEach((b) => {
@@ -1311,12 +1614,12 @@ $('btnCopyReport').onclick = async () => {
   const fullText = header + (rows || 'No entries logged yet.');
   try {
     await navigator.clipboard.writeText(fullText);
-    $('btnCopyReport').textContent = 'Copied! Ready to Paste';
-    setTimeout(() => { $('btnCopyReport').textContent = 'Copy AI Review Report'; }, 2000);
+    showToast('AI review report copied!');
   } catch {
     $('reportFallback').hidden = false;
     $('reportFallback').value = fullText;
     $('reportFallback').select();
+    showToast('Select & copy the report below');
   }
 };
 
@@ -1339,13 +1642,14 @@ $('btnCsv').onclick = () => {
     ].map(esc).join(','));
   });
   downloadBlob(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' }), 'SYT_Goal_Tracker_' + todayStr() + '.csv');
+  showToast('CSV exported');
 };
 
 // JSON Backup & Restore
 $('btnBackup').onclick = () => {
-  const payload = { app: 'SYT Goal Tracker', version: 1, exportedAt: new Date().toISOString(), settings, entries };
+  const payload = { app: 'SYT Goal Tracker', version: 2, exportedAt: new Date().toISOString(), settings, entries };
   downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), 'SYT_Goal_Tracker_Backup_' + todayStr() + '.json');
-  $('backupMsg').textContent = 'Backup downloaded.';
+  showToast('JSON backup downloaded');
 };
 
 $('fRestore').onchange = async (e) => {
@@ -1370,9 +1674,9 @@ $('fRestore').onchange = async (e) => {
     }
     persist();
     render();
-    $('backupMsg').textContent = 'Restored ' + added + ' entries successfully.';
+    showToast('Restored ' + added + ' entries');
   } catch {
-    $('backupMsg').textContent = 'Invalid backup file. Please select a valid SYT JSON backup.';
+    showToast('Invalid JSON backup file');
   }
   e.target.value = '';
 };
@@ -1410,6 +1714,7 @@ $('btnSaveSettings').onclick = () => {
   $('settingsModal').hidden = true;
   resetForm();
   render();
+  showToast('Parameters saved');
 };
 $('btnDefaultSettings').onclick = () => {
   settings = { ...DEFAULT_SETTINGS };
@@ -1417,17 +1722,23 @@ $('btnDefaultSettings').onclick = () => {
   $('settingsModal').hidden = true;
   resetForm();
   render();
+  showToast('Defaults restored');
 };
 
 // Theme Toggle
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   $('btnTheme').textContent = t === 'dark' ? '☀️' : '🌙';
+  $('metaThemeColor').setAttribute('content', t === 'dark' ? '#0b0d10' : '#f4f6f8');
   localStorage.setItem(THEME_KEY, t);
 }
 const savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 applyTheme(savedTheme);
-$('btnTheme').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+$('btnTheme').onclick = () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  showToast(next === 'dark' ? 'Dark mode on' : 'Light mode on');
+};
 
 // PWA Service Worker & Persistence
 if ('serviceWorker' in navigator) {
